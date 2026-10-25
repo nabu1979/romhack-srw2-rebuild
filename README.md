@@ -4,8 +4,8 @@ PS1版『第2次スーパーロボット大戦』のゲームシステムを維�
 
 ## 現在地（2026-10-25）
 
-**今回はrepoの整備まで。実装・ROM取得・展開・実行・改修媒体生成には着手していません。**
-本人の「まずはrepoを更新すること」に従い、目的、現行範囲、先行作からの教訓、入力場所と次工程を整理しました。SRW2の媒体識別・原処理・各機能の有無は未確認です。
+**本人の「作業開始して」（message `1792954803.583889`）により実作業を開始。原4partsの取得・サイズ/SHA256照合、結合ZIP全CRC、内部CHDのSHA256とヘッダ確認まで完了。BOOT識別・patch実装・改修媒体生成・実動確認は未実施です。**
+先の文書整備限定を開始指示で解除しました。PS1原処理を維持し、各機能の有無・適用箇所をSRW2媒体から独立に確認します。
 
 - PS1の戦闘・育成・シナリオ・会話・保存を維持。
 - 該当演出があればプロローグの対象ナレーション除外と保持入力の早送り、ステージタイトル演出の簡略化を検討。
@@ -20,10 +20,10 @@ PS1版『第2次スーパーロボット大戦』のゲームシステムを維�
 2. [参照基準・適用計画](docs/PORTING_PLAN.md)
 3. [Drive入力の確認状態](docs/INPUTS.md)
 
-Driveには [romhack-srw2-rebuild](https://drive.google.com/drive/folders/1mzQJy0_qk9r6T-pPf8otuDtiOCxiGS-_) とその [game-images](https://drive.google.com/drive/folders/1mhJTVbKI-Wc5R8xWvekO8QfJjkSxiWbX) を確認しました。親フォルダは [Projects](https://drive.google.com/drive/folders/1KgyiayZXzj0Eg86KH8S0_CRJ1N9dndQO) です。game-images内の `Dai-2-Ji Super Robot Taisen (JP).zip.001` ～ `.004` を専用フォルダ一覧と個別メタデータで確認しました（合計347,309,307 bytes）。初回の検索0件は探索方法の不足で、入力不在ではありません。内容は未取得のため、hash・内部構造・版の識別は未確認です。
+Driveには [romhack-srw2-rebuild](https://drive.google.com/drive/folders/1mzQJy0_qk9r6T-pPf8otuDtiOCxiGS-_) とその [game-images](https://drive.google.com/drive/folders/1mhJTVbKI-Wc5R8xWvekO8QfJjkSxiWbX) を確認しました。親フォルダは [Projects](https://drive.google.com/drive/folders/1KgyiayZXzj0Eg86KH8S0_CRJ1N9dndQO) です。game-images内の `Dai-2-Ji Super Robot Taisen (JP).zip.001` ～ `.004` を専用フォルダ一覧と個別メタデータで確認しました（合計347,309,307 bytes）。初回の検索0件は探索方法の不足で、入力不在ではありません。取得したZIP内はCHD 1本でした。hash・ヘッダの確認結果と未確認事項は[入力記録](docs/INPUTS.md)を参照。
 
 ## 参照結果と限界
 
-SRW3は本人の確認範囲で正常・スキップ成功として完成固定。EXはv6のスキップ確認後、v7についても本人が正常動作を報告し、candidateではないとしています（本人の試用範囲に限る）。参照repoにはv7実動未確認の旧記述が残るため、後続の本人報告と区別します。先行作の合格をSRW2の動作保証にはしません。詳細と固定commitは[適用計画](docs/PORTING_PLAN.md)に記載しています。
+SRW3は本人の確認範囲で正常・スキップ成功として完成固定。EXはv6のスキップ確認後、v7についても本人が正常動作を報告し、candidateではないとしています（本人の試用範囲に限る）。EXの正式採用記録は `e6d8a371f3387f980c18051faa42722708fa0c6d` を再確認しました。先行作の合格をSRW2の動作保証にはしません。詳細と固定commitは[適用計画](docs/PORTING_PLAN.md)に記載しています。
 
 Gitには自作ソース・再現手順・要件・hash・集約検証のみを保存し、ROM/CHD/BIN/BOOT/BIOS・抽出素材・セーブ・raw RAM・ゲーム由来生成コード・認証情報は含めません。原媒体・既存成果物・他repoを変更しません。Driveへのアップロード、共有変更、整理・削除は今回の範囲外です。
