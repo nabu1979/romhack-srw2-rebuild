@@ -1,0 +1,35 @@
+{
+  "schema": "srw2-drawing-only-two-task-native-model-v1",
+  "passed": true,
+  "frames": [
+    {
+      "frame": 1,
+      "english_pc": "0x801c000c",
+      "companion_pc": "0x801c0049",
+      "signals": 6,
+      "coefficient": 28
+    },
+    {
+      "frame": 2,
+      "english_pc": "0x801c000c",
+      "companion_pc": "0x801c0049",
+      "signals": 6,
+      "coefficient": 28
+    },
+    {
+      "frame": 3,
+      "english_pc": "0x801c0012",
+      "companion_pc": "0x801c004f",
+      "signals": 0,
+      "coefficient": 27
+    }
+  ],
+  "companion_draw_unchanged": true,
+  "signals_and_coefficient_write_trace_equal": true,
+  "actual_original_scheduler_and_interpreter": true,
+  "self_authored_script_fixture": true,
+  "native_palette_copy_not_executed": true,
+  "english_asset_attribution_tested": false,
+  "game_runtime_verified": false,
+  "media_changed": false
+}

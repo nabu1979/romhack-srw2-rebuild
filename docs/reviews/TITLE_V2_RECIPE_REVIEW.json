@@ -1,0 +1,29 @@
+{
+  "passed": true,
+  "blocked": false,
+  "kept_jobs": 13,
+  "english_jobs": 20,
+  "english_boundaries": 76,
+  "kept_boundaries": 145,
+  "kept_reachable_boundaries": 145,
+  "kept_entries": [
+    "0x1aa8",
+    "0x1ac8",
+    "0x1aeb",
+    "0x1b08",
+    "0x1b28",
+    "0x1ba3",
+    "0x1bcd",
+    "0x1bf5",
+    "0x1c04",
+    "0x1c13",
+    "0x1c22",
+    "0x1c31",
+    "0x1a7b"
+  ],
+  "kept_paths_cannot_enter_suppressed_sites": true,
+  "post_suppression_no_reenable": true,
+  "initial_descriptors_draw_disabled": true,
+  "recipe_sha256": "4fd359bd6062a7878ba8dd719278d210cabc9be7b1b6fcd9ce46f4aff271ee95",
+  "visual_asset_review_not_repeated": true
+}

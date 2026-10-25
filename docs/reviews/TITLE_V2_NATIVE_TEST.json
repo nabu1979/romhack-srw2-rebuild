@@ -1,0 +1,22 @@
+{
+  "schema": "srw2-title-native-draw-leaf-review-v1",
+  "boot_sha256": "da592e34cdfb8e254f2cb5f89aef9063a194cbeab6395c29278ffa21dae84928",
+  "cases": 64,
+  "passed": true,
+  "bindings": {
+    "task_table": "8011C178",
+    "C3": "8005FBC4",
+    "C4": "8005FBDC",
+    "initializer": "8005EA78",
+    "scheduler": "8005BECC",
+    "renderer": "8005C070"
+  },
+  "game_runtime_verified": false,
+  "job_attribution_verified": false,
+  "media_changed": false,
+  "limits": [
+    "Only native leaves, creator callsite and scheduler/renderer gates tested",
+    "No proposed job list or title asset attribution",
+    "No whole task/script/runtime simulation; later draw setters and initial descriptors require per-job closure"
+  ]
+}

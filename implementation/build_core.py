@@ -18,7 +18,7 @@ def need(value,message):
     if not value:raise ValueError(message)
 def sha(blob):return hashlib.sha256(blob).hexdigest()
 
-def build(boot_path,map_path,scenario_path,out):
+def build(boot_path,map_path,scenario_path,out,title_revision="v1"):
     paths=[p.absolute() for p in (boot_path,map_path,scenario_path)]
     need(all(p.resolve()==p and p.is_file() for p in paths),'Unaliased original regular files')
     out=out.absolute()
@@ -34,6 +34,11 @@ def build(boot_path,map_path,scenario_path,out):
     site=prologue_proof['pointer_site']
     patches.append((site,struct.unpack_from('<I',boot,site-0x8000f800)[0],prologue_labels['entry']))
     final_boot,final_map,title_proof=stage_title_plan.transformed_copy(boot,original_map,fade=True)
+    need(title_revision in ('v1','v2'),'Known title revision')
+    title_revision_proof=None
+    if title_revision=='v2':
+        import title_v2_plan
+        final_boot,final_map,title_revision_proof=title_v2_plan.transformed_copy(boot,original_map)
     final_scenario,narration_proof=prologue_plan.transformed_copy(boot,scenario)
     closure=verify_hp_closure.verify(boot,original_map)
     need(all(original_map[a:b]==final_map[a:b] for a,b in verify_hp_closure.RANGES),'Presentation preserves entire authenticated HP script closure')
@@ -66,9 +71,11 @@ def build(boot_path,map_path,scenario_path,out):
       'whole_core_layout_reviewed':True,'regions':regions,'patches':patches,'loader_contract':contract,
       'source_sha256':source_hashes,'replacements':replacements,'music':music_proof,
       'prologue':prologue_proof,'narration':narration_proof,'title':title_proof,'battle':battle_proof,
+      'title_revision':title_revision,'title_revision_proof':title_revision_proof,
       'hp_closure':closure,'direct_target_review':audit_hook_targets.audit(boot,patches),
       'included':['opening narration eight clips','guarded R1 six-update opening','map-backed title and voice/fade/hold changes','guarded battle skip with original result commit and HP display','music raw cache back to original lowRAM','bounded invariant map-start index'],
-      'not_included':['English/title-character removal','MAP-weapon character cut-in removal','conversation window redesign','pilot spirit/balance changes','image caching','APK/PortMaster'],
+      'not_included':(['English title suppression','title exit without darkening'] if title_revision=='v1' else [])+['conversation window redesign','pilot spirit/balance changes','image caching','APK/PortMaster'],
+      'not_applicable':['title character cut-in removal','MAP-weapon character cut-in removal'],
       'runtime_verified':False,'media_written':False}
     need([sha(p.read_bytes()) for p in paths]==original_hashes,'Original inputs unchanged')
     out.mkdir(parents=True)
@@ -81,5 +88,6 @@ def build(boot_path,map_path,scenario_path,out):
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     for name in ('boot','map','scenario','out'):p.add_argument('--'+name,type=Path,required=True)
-    x=p.parse_args();r=build(x.boot,x.map,x.scenario,x.out)
+    p.add_argument('--title-revision',choices=('v1','v2'),default='v1')
+    x=p.parse_args();r=build(x.boot,x.map,x.scenario,x.out,x.title_revision)
     print(json.dumps({k:r[k] for k in ('core_sha256','wrapper_sha256','target_boot_sha256','runtime_verified','media_written')},indent=2))
