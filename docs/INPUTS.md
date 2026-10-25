@@ -47,3 +47,7 @@
 既存Pythonで読んだ非圧縮ヘッダ/metadataはCHD v5（124B header）、hunk 19,584B、unit 2,448B、logical 602,629,056B。CHT2にはtrack1 MODE2_RAW / 232,520 frames、track2 AUDIO / 13,650 frames / pregap150が記録されていた。これはheaderの自己申告値であり、展開後track整合や音声保全の検証ではない。
 
 現環境にchdmanがなく、Debian公式mame-toolsを取得・SHA256確認・workspace内展開・実行する操作はauto-reviewで拒否された（外部工具の取得/実行が未承認との判定）。ダウンロードファイル・chdmanはworkspaceに存在せず、取得/実行成功とは扱わない。再試行・迂回せず具体承認待ち。CHD verify・track展開・BOOT/volume/地域版の識別・実装位置確定は未実施。原媒体は変更していない。
+
+### 工具の明示承認と展開完了
+
+本人message `1792955590.728839` の承認後、同じ取得/検証/局所展開を一度再試行して成功。Debian公式 mame-tools 0.276と必要なlibutf8proc3をworkspaceにのみ展開し、システム設定は変更していない。先の工具ブロックは解消した。原CHDのraw SHA1・overall SHA1 verifyに成功し、BIN/CUEへ展開、ISO/BOOTを読み取り識別した。詳細は[原版基準](ORIGINAL_BASELINE.md)。ゲーム実行はしていない。
