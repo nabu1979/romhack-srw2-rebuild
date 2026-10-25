@@ -20,7 +20,7 @@ PS1版『第2次スーパーロボット大戦』のゲームシステムを維�
 2. [参照基準・適用計画](docs/PORTING_PLAN.md)
 3. [Drive入力の確認状態](docs/INPUTS.md)
 
-Driveには [romhack-srw2-rebuild](https://drive.google.com/drive/folders/1mzQJy0_qk9r6T-pPf8otuDtiOCxiGS-_) とその [game-images](https://drive.google.com/drive/folders/1mhJTVbKI-Wc5R8xWvekO8QfJjkSxiWbX) を確認しました。今回の一覧では入力ファイルが取得できず、ROM名・サイズ・hash・版は未識別です。本人の配置済み報告を否定するものではありません。
+Driveには [romhack-srw2-rebuild](https://drive.google.com/drive/folders/1mzQJy0_qk9r6T-pPf8otuDtiOCxiGS-_) とその [game-images](https://drive.google.com/drive/folders/1mhJTVbKI-Wc5R8xWvekO8QfJjkSxiWbX) を確認しました。親フォルダは [Projects](https://drive.google.com/drive/folders/1KgyiayZXzj0Eg86KH8S0_CRJ1N9dndQO) です。game-images内の `Dai-2-Ji Super Robot Taisen (JP).zip.001` ～ `.004` を専用フォルダ一覧と個別メタデータで確認しました（合計347,309,307 bytes）。初回の検索0件は探索方法の不足で、入力不在ではありません。内容は未取得のため、hash・内部構造・版の識別は未確認です。
 
 ## 参照結果と限界
 
