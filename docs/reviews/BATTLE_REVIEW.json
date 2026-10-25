@@ -1,0 +1,30 @@
+{
+  "schema": "srw2-independent-battle-review-v1",
+  "boot_sha256": "da592e34cdfb8e254f2cb5f89aef9063a194cbeab6395c29278ffa21dae84928",
+  "callback_tests": {
+    "control": 104,
+    "issuer": 88,
+    "lifecycle": 49,
+    "handoff": true,
+    "native_display_bytes": 9340,
+    "native_display_rejections": 58,
+    "unpack_guard_reject_drift": 11,
+    "unpack_guard_variable_ids": 6
+  },
+  "native_seam_cases": 2,
+  "unpack_ff_excludes_B7938_B6830": true,
+  "B667C_jump_table_entries": 23,
+  "B667C_all_targets_bounded": true,
+  "known_gameplay_blocker": false,
+  "runtime_verified": false,
+  "sources": {
+    "analysis/result-display/native_display.py": "5e2ce45bda2d33955fc10d273dc48e8dcaae79bf75aca93e4d531a5dea3375c7",
+    "analysis/battle-skip/control_component.py": "695b41f194299131ccf9116ccd1cb0d9646cb27aba2e446b2ea6005b218d3afa",
+    "analysis/battle-skip/lifecycle_component.py": "641ad5eb85ea62031e384ff2d79b9d1cb23cd3aabca4cb0b20c2324ea36a7d35"
+  },
+  "limits": [
+    "Calculation/commit model callees are stubs, not native computation proof",
+    "Original shortpath nested scene graph not exhaustively classified",
+    "Media/renderer ownership separately reviewed; no emulator execution"
+  ]
+}

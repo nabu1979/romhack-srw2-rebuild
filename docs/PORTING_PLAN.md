@@ -22,14 +22,19 @@ EXの最新READMEはv6の本人skip成功を記録している。古いv6作成�
 
 EXで重要だったのは、原処理が自然にロードしたCPU用scriptとmetadataが後で上書きされる点。登録bank、必要行と連鎖閉包、世代、捕捉時点、貸出・退役・復元の所有権を個別に立証した。拒否時の記録と後刻のRAMを同一視せず、CRC/guardを外すだけで「修正」にしなかった。この調査方法は継承するが、bank3・21行・MAP_EFFの配置やアドレスはSRW2の事実ではない。
 
-SRW3最新mainには次回出力時の内部起動名をSRW3MOD.EXEへ変更する要件もある（完成媒体は未変更）。SRW2でも将来wrapperを導入する場合は他作と衝突しない内部名を決め、SYSTEM.CNFとISO entry、エミュレーター識別を照合する。現時点で名称や媒体を書き換えない。
+SRW3最新mainには次回出力時の内部起動名をSRW3MOD.EXEへ変更する要件もある（完成媒体は未変更）。SRW2でも将来wrapperを導入する場合は他作と衝突しない内部名を決め、SYSTEM.CNFとISO entry、エミュレーター識別を照合する。初回統合ではSRW2MOD.EXEとSKIP.BINを採用し、原版を上書きしない。
 
 ## 実行工程（開始指示受領済み）
 
 1. **入力識別**：Drive入力の存在・版・サイズ・hash、ZIP CRC、track/CUE/BOOT/volumeを確認。ファイル名だけで版を断定しない。原版は不変で保持。
 2. **SRW2原処理調査**：演出の有無、入力受付、VM、結果確定、技能・特殊効果、描画metadata/scriptの寿命、読込み先と世代を記録。SRW3/EXのpatch offsetを転記しない。
 3. **小さな独立変更**：プロローグ/タイトル/戦闘skip/MAP cut-in/音楽raw/索引を別々に設計。各hookの元命令、非競合、復帰経路、未対応分類を明記。
-4. **統合と媒体検証**：差分監査、hash、CHD verify、track再展開全byte一致、逆復元、音声pregap等を入力構造に応じて確認。現時点では未実施。
+4. **統合と媒体検証**：差分監査、hash、CHD verify、track再展開全byte一致、逆復元、音声pregap等を入力構造に応じて確認。初回BIN媒体で差分・逆復元・原本/音声不変を確認。CHD工程と実動は別記録。
 5. **本人試用**：8 MiB環境、cold boot、比較基準を明示。静的合格と実動成功を分離し、問題時は正確な版・再現操作・世代に基づいて診断する。
 
 本人message `1792954803.583889` の開始指示で文書整備停止を解除した。入力検証から進行する。EX最終採用は [e6d8a371 README](https://github.com/nabu1979/romhack-srwex-rebuild/blob/e6d8a371f3387f980c18051faa42722708fa0c6d/README.md) を再確認。旧部品文書の未導入記述ではなく現runtime source・最終採用記録を照合する。
+
+
+## 初回統合への反映
+
+[統合記録](INTEGRATION.md)のordinary限定skipと演出・cacheを初回候補へ収録。英語/人物タイトルとMAP cut-inは未収録。特別な技能分類を広げず、未対応は原経路へ戻す。実動成功や全campaign対応は未確認。

@@ -4,15 +4,16 @@ PS1版『第2次スーパーロボット大戦』のゲームシステムを維�
 
 ## 現在地（2026-10-25）
 
-**本人の「作業開始して」（message `1792954803.583889`）により実作業を開始。原4parts・ZIP全CRC・CHD verify・展開を完了し、BOOT `SLPS_024.06` / volume `SLPS_02406` を識別。SRW2固有の入力・VM・演出・音楽経路を解析中です。ゲーム機能の統合・改修媒体生成・実動確認は未完了です。**
-先の文書整備限定を開始指示で解除しました。PS1原処理を維持し、各機能の有無・適用箇所をSRW2媒体から独立に確認します。
+**初回候補のソース統合・独立監査・新規BIN媒体生成まで完了。CHD圧縮と再展開検証中です。エミュ実動・本人試用は未確認で、完成版とは扱いません。**
 
-- PS1の戦闘・育成・シナリオ・会話・保存を維持。
-- 該当演出があればプロローグの対象ナレーション除外と保持入力の早送り、ステージタイトル演出の簡略化を検討。
-- □による戦闘演出スキップと数字・HPゲージの結果表示。計算・特殊技能・消費・報酬・結果確定は元処理を保全。
-- MAP兵器の人物カットインがあれば、その部分だけを除外する候補。
-- 8 MiB RAM設定の対応DuckStation向けCHD単体を目標とし、不変の音楽raw読込み結果の再利用と限定的な索引再利用を個別に検証。
-- SRW3のカイの精神変更・会話枠変更、EX固有のアドレスや配置、存在未確認の英語タイトル除外は機械的に移植しません。
+- 原プロローグ8ナレーション分岐を除外、mode10のR1保持中は最大6更新。
+- MAP背景上のタイトル、音声抑止・hold/fade短縮。全33描画jobsは保持。
+- □の正規戦闘開始確認からordinary限定skip、原計算・共有後処理・結果確定を保持し数字/HPゲージ表示。特殊結果等は原アニメへfallback。
+- 8 MiB対応DuckStation向け、音楽rawを元lowRAMへ再利用し限定MAP索引も統合。
+- **初回未収録**：英語/人物タイトルの選別除去とMAP兵器人物cut-in除去。不存在とも実装済みとも扱いません。
+- 会話枠・精神/バランス変更、画像cache、APK/PortMasterは対象外。
+
+[統合内容・検証・限界](docs/INTEGRATION.md)を参照。原PS1ゲームプレイを維持する方針は変えず、先行作のアドレスやデータ配置を無検証で移植しません。
 
 ## 読む順序
 
@@ -26,14 +27,14 @@ Driveには [romhack-srw2-rebuild](https://drive.google.com/drive/folders/1mzQJy
 
 SRW3は本人の確認範囲で正常・スキップ成功として完成固定。EXはv6のスキップ確認後、v7についても本人が正常動作を報告し、candidateではないとしています（本人の試用範囲に限る）。EXの正式採用記録は `e6d8a371f3387f980c18051faa42722708fa0c6d` を再確認しました。先行作の合格をSRW2の動作保証にはしません。詳細と固定commitは[適用計画](docs/PORTING_PLAN.md)に記載しています。
 
-Gitには自作ソース・再現手順・要件・hash・集約検証のみを保存し、ROM/CHD/BIN/BOOT/BIOS・抽出素材・セーブ・raw RAM・ゲーム由来生成コード・認証情報は含めません。原媒体・既存成果物・他repoを変更しません。Driveへのアップロード、共有変更、整理・削除は今回の範囲外です。
+Gitには自作ソース・再現手順・要件・hash・集約検証のみを保存し、ROM/CHD/BIN/BOOT/BIOS・抽出素材・セーブ・raw RAM・ゲーム由来生成コード・認証情報は含めません。原媒体・既存成果物・他repoを変更しません。完成候補の非公開配布以外の共有変更・原本整理/削除は行いません。
 
 原版の識別と媒体所有範囲：[ORIGINAL_BASELINE](docs/ORIGINAL_BASELINE.md)。ロード基盤は原BOOT全hash・全body CRCとhook preimageを必須にする方針で、合成モデル検証とゲーム実動を区別します。
 
-## 実装基盤（ゲーム改修の統合前）
+## 検証の区別
 
-[loader](implementation/loader/README.md) と [新規出力専用media writer](implementation/media/README.md) のSRW2専用基盤を追加。原BOOT全hash・preimage・全領域所有権を必須とし、既存原本を上書きしない。loaderモデル11ケース＋2境界、CRC実命令モデル8長さ、原入力4負例、media合成8件、hook target decode4件を確認。ゲーム機能の統合・CHD生成・本人実動はまだ未完了です。
+[loader](implementation/loader/README.md)、[media writer](implementation/media/README.md)、[演出](analysis/presentation/README.md)、[戦闘skip](analysis/battle-skip/README.md)、[音楽](analysis/music-cache/README.md)、[索引](analysis/map-start-index/README.md)を統合済み。部品文書に残る「未統合」は部品検証時点の記録で、現在の統合状態はこのREADMEと[統合記録](docs/INTEGRATION.md)を正とします。
 
-[音楽raw cache部品](analysis/music-cache/README.md) と [MAP開始の限定索引部品](analysis/map-start-index/README.md) はSRW2原処理のbindingを独立に照合し、原callerを使うモデル・負例・独立レビューを完了。共有status storeへの別入口とSDK補助busyをレビューで発見して修正済みです。まだ統合前で、cold init・root reset無効化・全hook/領域監査を完了条件に残しています。実音声・性能・ゲーム動作の検証ではありません。
+全source hash・領域・hookを照合し、57sectorだけ変更した新規媒体の全byte差分、逆復元、原本不変、音声不変を確認。モデルでは原calleeのstubを含むためゲーム実動合格とは区別します。8 MiB設定でcold bootし、旧版/他作stateは混用しません。
 
-[演出部品](analysis/presentation/README.md) は第2次の8ナレーション分岐・mode10限定R1・MAP背景上のタイトル（音声/待ち/fade）を用意。元callback等価64ケース、R1合成10ケース、MAP描画flag原命令18ケース、分岐/差分/負例を確認しました。全33タイトル描画jobsは維持し、英語・人物・MAP兵器cut-in除去は初回未収録です。戦闘skipの固有副作用・所有権監査後に統合します。
+配布先は同Drive project内の非公開agent-workを予定。フォルダ新規作成は承認審査で拒否され、直前承認待ちです。Drive成果アップロードはまだ実施していません。公開共有・権限変更・原本削除は行いません。
