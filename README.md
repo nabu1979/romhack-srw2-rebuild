@@ -33,3 +33,5 @@ Gitには自作ソース・再現手順・要件・hash・集約検証のみを�
 ## 実装基盤（ゲーム改修の統合前）
 
 [loader](implementation/loader/README.md) と [新規出力専用media writer](implementation/media/README.md) のSRW2専用基盤を追加。原BOOT全hash・preimage・全領域所有権を必須とし、既存原本を上書きしない。loaderモデル11ケース＋2境界、CRC実命令モデル8長さ、原入力4負例、media合成8件、hook target decode4件を確認。ゲーム機能の統合・CHD生成・本人実動はまだ未完了です。
+
+[音楽raw cache部品](analysis/music-cache/README.md) と [MAP開始の限定索引部品](analysis/map-start-index/README.md) はSRW2原処理のbindingを独立に照合し、原callerを使うモデル・負例・独立レビューを完了。共有status storeへの別入口とSDK補助busyをレビューで発見して修正済みです。まだ統合前で、cold init・root reset無効化・全hook/領域監査を完了条件に残しています。実音声・性能・ゲーム動作の検証ではありません。

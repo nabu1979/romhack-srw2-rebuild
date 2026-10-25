@@ -1,0 +1,76 @@
+{
+  "schema": "srw2-independent-music-index-review-v1",
+  "boot_sha256": "da592e34cdfb8e254f2cb5f89aef9063a194cbeab6395c29278ffa21dae84928",
+  "reviewed_source_sha256": {
+    "music-analysis/build_component.py": "f121c45c2151fde5ce9220ab51bd51ee19a9df562253d0b59f3b35ba97733ab7",
+    "music-analysis/chunk_bridge.py": "28b83454df3987221d26eeab361036799afd821922b561a7801fe9fd401f978c",
+    "music-analysis/shared_pool.py": "c7602d15f3f667792b5b6bc5d29e369bbb251788fd772db7707da05cfe2e5dfd",
+    "music-analysis/test_component.py": "47c155041b63fdbae06306bd9067f5e08a0d9e32a5b407cf2b62ea981b29ddec",
+    "music-analysis/test_completion_seam.py": "3b3e2ebfee96bc51ef1c93c8e8897f774b2652b010a12f27d2103100a5cb43b8",
+    "index-analysis/native_cache.py": "1c5c72b1b71012bf1fb19daa73097f50e14aeb38bd6a70f597789e1401907781",
+    "index-analysis/contract.py": "c0d91f4d701b43ff990a6b39d6cb0700549fb15b35fe7199343e864f97d31342",
+    "index-analysis/verify_bindings.py": "44e269b01ba18db7ca81d9027f18ce4f4094c1ba693ee7d99a5af2ddf5533884",
+    "index-analysis/test_native.py": "7771f2efbc75d701d63ebba0114b00adcd554057a23cda48ad7e97dd6ff6d9ce"
+  },
+  "findings": [
+    {
+      "severity": "high",
+      "subject": "shared completion status store",
+      "before": "Replacing 8005A250 with nop removed separate 80059AD4 direct-entry status80 store.",
+      "resolution": "Hook moved to 8005A248/24C; original pointer calculation in jump delay; shared A250 retained. All8job differential ABI/memory/writes matches original.",
+      "status": "fixed_and_retested"
+    },
+    {
+      "severity": "medium",
+      "subject": "SDK auxiliary busy flag",
+      "before": "Remaining0 alone does not establish original ReadSync readiness when 80124C04 is nonzero.",
+      "resolution": "Additional auxiliary zero guard and independent fallback negative test.",
+      "status": "fixed_and_retested"
+    }
+  ],
+  "independently_checked": [
+    "Actual successful sync/no-decode seam, shared failure branch, SDK return0/remaining/auxiliary semantics",
+    "First music caller801C0000 destination and30000 capacity; sentinel8 original poll",
+    "Index EFFECT header179..181 values read from original raw media",
+    "Actual caller/success/allocator differential tests and new shared-path regression",
+    "Index hook second-word direct-target scan; model ABI/load-delay/original payload dispatch",
+    "8MiB authored code/data reservations fit and index root-clear integration requirement",
+    "Actual SDK readiness predicate four cases including auxiliary1/remaining0 returnsbusy1"
+  ],
+  "tests_reexecuted": [
+    "music-analysis/test_component.py",
+    "music-analysis/test_completion_seam.py",
+    "index-analysis/verify_bindings.py",
+    "index-analysis/test_contract.py",
+    "index-analysis/test_native.py"
+  ],
+  "status": "PASS_WITH_INTEGRATION_REQUIREMENTS",
+  "integration_requirements": [
+    "Cold initialize music pool/state/generations and index state once after 8MiB capability probe.",
+    "Clear index ACT and VALID on every root reset, preserve generation; no competing root hook.",
+    "Review final combined hook preimages, incoming direct targets, code/data overlap and presentation/HP closure before publishing."
+  ],
+  "runtime_verified": false,
+  "cd_dma_spu_verified": false,
+  "media_written": false,
+  "production_migration": {
+    "private_input_root": "SRW2_WORK_ROOT; default repository root",
+    "index_assembler_import": "analysis/music-cache/assembler.py",
+    "all_five_tests_reexecuted_after_move": true
+  },
+  "production_source_sha256": {
+    "analysis/music-cache/chunk_bridge.py": "28b83454df3987221d26eeab361036799afd821922b561a7801fe9fd401f978c",
+    "analysis/music-cache/assembler.py": "a6ca018f58c6406edc5a5ae72a42daa34c3ebe9e0cf50194adde13c80a688a26",
+    "analysis/music-cache/build_component.py": "f121c45c2151fde5ce9220ab51bd51ee19a9df562253d0b59f3b35ba97733ab7",
+    "analysis/music-cache/test_component.py": "aa0768cdc7e1845f95720ed99232921d9d69fa6692e2728fd8d7c72b0a22cd5e",
+    "analysis/music-cache/shared_pool.py": "c7602d15f3f667792b5b6bc5d29e369bbb251788fd772db7707da05cfe2e5dfd",
+    "analysis/music-cache/test_completion_seam.py": "dd5c55738c78cf406febde5ebd6b4bdac4ff6708291642e5bd65abcaf1423337",
+    "analysis/music-cache/mips_model.py": "125fea0392a25257e7ba56027c60b99b595bbb123ce369bd9e7f4e2cdbda0890",
+    "analysis/map-start-index/test_native.py": "1fc96f985e1c4a3f519951b690df02cf92b19028696b64b5e42bd1990955e546",
+    "analysis/map-start-index/native_cache.py": "7f924faf65654388424458ac81bca9416de0c7651a6b0a298d5a860d1b8e507b",
+    "analysis/map-start-index/contract.py": "c0d91f4d701b43ff990a6b39d6cb0700549fb15b35fe7199343e864f97d31342",
+    "analysis/map-start-index/test_contract.py": "fc15d393e0dba080179d459ce05e0eaf09c1b0a36f2cd37aab33451f6953d40d",
+    "analysis/map-start-index/verify_bindings.py": "1aa6508f8c96952631f444591a444ea30f893127c9ca48485448f0d94bef37f2",
+    "analysis/map-start-index/mips_model.py": "2a4a7b76b57f63843278cdf004b72ba16627a54d5158e1ed0525e88701ef7eef"
+  }
+}
