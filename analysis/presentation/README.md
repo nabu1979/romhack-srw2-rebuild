@@ -72,24 +72,24 @@ BOOT1C78C is integer-table value1F81. This is static scope evidence, not an
 all-dynamic-path claim. Independent review should resolve any scope concern
 before integration of handler-level suppression.
 
-**English/character suppression is not implemented or claimed.** SRW2 title
-jobs differ substantially from EX and visual attribution remains to be proven.
+**English-title suppression is not implemented or claimed.** SRW2 title
+jobs differ substantially from EX; English-title attribution remains unproven.
+Title character-cut-in removal is not applicable: the user confirmed no such
+cut-in exists in SRW2 (Slack message1792967603.831849). Related work is stopped.
 Retaining them is safer than suppressing Japanese title or shared palette work.
 Tests authenticate original source, exact diffs,119 instruction boundaries,
 33 preserved spawns, later root cleanup and four negative identities.
 Candidate withfade: BOOT `6dfebcfa165ee2d50824381902ee61ee1f92dc060ed1ce32e0ed96427ec761b8`;
 MAP_EFF `3976768d83da69787d181961a8fccaca566a0a63ff99cf276eba4cbfc1b818b4`.
 
-## MAP weapon character-cut-in: investigation, not a patch
+## MAP weapon character-cut-in: not applicable
 
-Native effect4D: table route7BC→main46F8→preludeCAF2.
-Native effect4E: table route7C2→main4AC8→preludeCE06.
-Both converge on presentation regionCB5A..CB7F; cleanup begins61/03 atCB7F.
-Original BOOT has corresponding effect enqueue commands at80012008/80012010.
-EX's analogous offsets must not be treated as SRW2 evidence by constant delta.
-Weapons/raw-selector provenance, precise visual character attribution and full
-61/70 command side-effect boundary need further independent proof. No MAP
-cut-in suppression is included in the current components.
+The user corrected the scope: PS1 SRW2 has no MAP-weapon character cut-in
+(Slack message1792967551.295369). Investigation and implementation of its
+removal are stopped. Keep the original MAP-weapon effects unchanged.
+The earlier effect4D/4E selector/shared-block observations did not establish
+character-cut-in identity and must not be described as such. Structural
+similarity to EX is not evidence that SRW2 contains the same presentation.
 
 ## Integration boundaries
 
@@ -99,15 +99,6 @@ original-only validators. R1 requires loader CRC,8 MiB probe, cache flush,
 non-overlapping ownership and exact task-table preimage. Original scripts,
 original callback and original game state must remain recoverable. No CLI here
 writes media. Root project owns packaging, aggregate tests and user trial.
-
-Additional MAP selector provenance: main85 handler800889EC uses subtable80121838.
-Sub3 is80088D48; operand2 selects active weapon record from base[8013AF9C]
-and command index[8013B31E], stride20, reads u16+32, shifts2/masks3F,
-returns5002+2*selector. Stage/MAP boot switch at80011F55 therefore uses
-relative16 table80011F58; selectors0/1 land80012008(effect4D), selector2
-lands80012010(effect4E). This proves selector/effect reachability but does
-not yet establish a list of named weapons or visible asset attribution.
-
 
 ## MAP draw operand: native SRW2 proof
 
@@ -146,8 +137,9 @@ static native behavior evidence, not a claim of visual emulator verification.
 - Independent reviewer additionally ran64 original/emitted ordinary callback
   cases with caller-save havoc. These and10 synthetic callback cases are
   model tests, not actual game execution. Runtime checks remain pending.
-- Initial candidate explicitly omits unproven title English/character removal
-  and MAP weapon character-cut-in suppression. No further sprite decode is
+- Initial candidate omits unproven English-title removal.
+  Title character-cut-in removal is not applicable to SRW2.
+  MAP weapon character-cut-in suppression is not applicable to SRW2. No further sprite decode is
   required to integrate this conservative initial scope.
 - `test_map_draw_flag.py BOOT.bin` additionally executes the authenticated
   native 80/0A leaf in the same bounded model:18 cases over zero/set/toggle
