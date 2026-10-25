@@ -1,0 +1,62 @@
+{
+  "folder_id": "1Z9fN7XbG5UWFNosxK2Uy8aZMbdjrTtbn",
+  "permissions": "owner only; no permission changes",
+  "files": [
+    {
+      "name": "README.txt",
+      "bytes": 1699,
+      "sha256": "34d277cd54fbc1d8e8906e6f0d192f726e14d49c34a20883b3e88632f389e937",
+      "drive_full_byte_readback": true,
+      "shared": false,
+      "id": "1VbHp2W9qX3214Lo4u917SjNuGBamPozj"
+    },
+    {
+      "name": "MANIFEST.json",
+      "bytes": 14334,
+      "sha256": "ad9eb182909206ea0b1ad5fa9b5fd412c1abed4ecb74e5641b84eeed4292de9d",
+      "drive_full_byte_readback": true,
+      "shared": false,
+      "id": "1zE8LUjf2nklayRw_w-84x0sJXqOGdIcT"
+    },
+    {
+      "name": "PARTS.json",
+      "bytes": 856,
+      "sha256": "4ef0d86dfe668bd8c5dc0a1e4aae45117be940765ea73800b13644f8766527ae",
+      "drive_full_byte_readback": true,
+      "shared": false,
+      "id": "1bk6haNlCR1y25vmqNsJ681w2reqrWyE2"
+    },
+    {
+      "name": "SRW2_candidate_v1.zip.001",
+      "bytes": 104857600,
+      "sha256": "afc5a0a91e89c0988c79401b241517cb5e743bbb43064cca4c7754b835b072a6",
+      "drive_full_byte_readback": true,
+      "shared": false,
+      "id": "1FvRhHHIReaGPOeorEXUfIGLr0MyQnaZe"
+    },
+    {
+      "name": "SRW2_candidate_v1.zip.002",
+      "bytes": 104857600,
+      "sha256": "4c3d431ca58e2db38eeba50a778149b7065a02a43751f276677344c9de020420",
+      "drive_full_byte_readback": true,
+      "shared": false,
+      "id": "1ct0dcW4tkjHrZOYcBUjkNOcbQFWpDx7D"
+    },
+    {
+      "name": "SRW2_candidate_v1.zip.003",
+      "bytes": 104857600,
+      "sha256": "a4396b1bc89461f098a2067fd7630f36d15f38e04033c787167ed6bb3a8df4a2",
+      "drive_full_byte_readback": true,
+      "shared": false,
+      "id": "13yXSnL1mLU232QXbrXnLrfe29IDu5nRx"
+    },
+    {
+      "name": "SRW2_candidate_v1.zip.004",
+      "bytes": 32970120,
+      "sha256": "eaac908dfde9b52875e4e70ba0552ae02d6d425b63d481b6561c1fcb1ecce02c",
+      "drive_full_byte_readback": true,
+      "shared": false,
+      "id": "1OUbVctnHVyjpGNSRnV2QkI67W4V0u_Yf"
+    }
+  ]
+}
