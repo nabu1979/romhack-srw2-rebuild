@@ -29,3 +29,7 @@ SRW3は本人の確認範囲で正常・スキップ成功として完成固定�
 Gitには自作ソース・再現手順・要件・hash・集約検証のみを保存し、ROM/CHD/BIN/BOOT/BIOS・抽出素材・セーブ・raw RAM・ゲーム由来生成コード・認証情報は含めません。原媒体・既存成果物・他repoを変更しません。Driveへのアップロード、共有変更、整理・削除は今回の範囲外です。
 
 原版の識別と媒体所有範囲：[ORIGINAL_BASELINE](docs/ORIGINAL_BASELINE.md)。ロード基盤は原BOOT全hash・全body CRCとhook preimageを必須にする方針で、合成モデル検証とゲーム実動を区別します。
+
+## 実装基盤（ゲーム改修の統合前）
+
+[loader](implementation/loader/README.md) と [新規出力専用media writer](implementation/media/README.md) のSRW2専用基盤を追加。原BOOT全hash・preimage・全領域所有権を必須とし、既存原本を上書きしない。loaderモデル11ケース＋2境界、CRC実命令モデル8長さ、原入力4負例、media合成8件、hook target decode4件を確認。ゲーム機能の統合・CHD生成・本人実動はまだ未完了です。

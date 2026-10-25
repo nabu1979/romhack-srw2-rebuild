@@ -1,0 +1,15 @@
+# Original/game-derived inputs and generated media stay outside Git.
+private/
+inputs/
+output/
+artifacts/
+__pycache__/
+*.pyc
+*.bin
+*.chd
+*.cue
+*.exe
+*.zip
+*.zip.*
+*.sav
+*.state
