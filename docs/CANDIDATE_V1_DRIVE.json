@@ -4,11 +4,12 @@
   "files": [
     {
       "name": "README.txt",
-      "bytes": 1699,
-      "sha256": "34d277cd54fbc1d8e8906e6f0d192f726e14d49c34a20883b3e88632f389e937",
+      "bytes": 2129,
+      "sha256": "b331b293184e617d9d8642e41ea97cb082d4c1fda1ae137194ceb1d2eb90e06a",
       "drive_full_byte_readback": true,
       "shared": false,
-      "id": "1VbHp2W9qX3214Lo4u917SjNuGBamPozj"
+      "id": "1VbHp2W9qX3214Lo4u917SjNuGBamPozj",
+      "document_correction": "Both character cut-ins not applicable; external README only. ZIP unchanged."
     },
     {
       "name": "MANIFEST.json",
