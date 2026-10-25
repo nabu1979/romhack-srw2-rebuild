@@ -25,8 +25,20 @@ v1で本人が正常確認したプロローグ早送り・戦闘skipの処理�
 
 英語76 command境界・20spawn初期非描画・再enableなし、全33job保持、原native draw/initializer/scheduler64ケースと2job3frame差分、原色/fade/branchと負例を検証。これらは原命令/モデル検証であり、v2の全画面pixel比較や実機動作確認ではない。
 
-MAP_EFFの全CRCが変わるためHP captureの期待CRC、loaderのBOOT/core CRCも再計算する。これは整合値の更新で、戦闘アルゴリズムや原計算・確定の変更ではない。媒体検証・配布の完了記録は後続追記する。
+MAP_EFFの全CRCが変わるためHP captureの期待CRC、loaderのBOOT/core CRCも再計算する。これは整合値の更新で、戦闘アルゴリズムや原計算・確定の変更ではない。媒体検証・配布結果は以下に記録。
 
 独立監査：[終了pair/cleanup](reviews/TITLE_V2_EXIT_REVIEW.md)、[draw/scheduler](reviews/TITLE_V2_NATIVE_REVIEW.md)。試験sourceは原入力をCLI指定し、exit試験の通常/-O結果一致を確認。
 
 統合結果：v1比resident core差分はHP bank全CRCの2即値（4 bytes）だけ。全hook・scenario・他resident componentは全byte不変。BOOTは3 bytes、MAPは5 bytes、loader CRC等の整合値は新内容へ追従。原媒体比57sector、追加extent配置はv1と同じ。BUILD SHA `2116a3749566f77ce45777ed1a9786b81b7b953b40bebf26c09279ac7905fb0a`。
+
+## 媒体検証結果
+
+CHD `SRW2_candidate_v2.chd`、347526543 bytes。SHA256 `511a3a5bbdf71bc7e1282efdd81a55b8af98181074b87fa0e072e416883dd6e4`。raw/overall CHD verifyと再展開両track全byte一致、原本逆復元、音声不変、pregap150frames保持を再確認。v1比較では4sectorのみ（原gamepayload8 bytes、resident期待CRC4 bytes、wrapper CRC12 bytesとsector parity）。ZIP全CRCと4parts再連結hashも確認。[媒体manifest](CANDIDATE_V2_MANIFEST.json)。
+
+source commit `29e388d54dbf86621bec7a92399c6c973dd83fe0` の19変更本文とGit blob hashをreadback。check-runsは0件でCI合格とは扱わない。v2の実ゲーム表示は未確認。
+
+## 非公開配布完了
+
+[agent-work](https://drive.google.com/drive/folders/1Z9fN7XbG5UWFNosxK2Uy8aZMbdjrTtbn)へv2の4parts、README、MANIFEST、PARTSを新規保存。全7ファイルを再取得して全byte一致、shared=false・ownerのみを確認。[Drive照合記録](CANDIDATE_V2_DRIVE.json)。初回001 uploadはtimeoutとなったが、一覧2回でv2未作成を確認して同じ正規toolを一度再試行し成功。重複・上書き・公開共有なし。
+
+v1のCHD/ZIP/配布ファイルは保持。v2はcold bootで試用し、旧版エミュstateは流用しない。英語のみ非表示・日本語保持・終了時MAPが暗くならないことと、その後の操作・早送り/skipを優先確認する。

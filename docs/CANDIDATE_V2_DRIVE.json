@@ -1,0 +1,64 @@
+{
+  "folder_id": "1Z9fN7XbG5UWFNosxK2Uy8aZMbdjrTtbn",
+  "permissions": "owner only; no sharing changes",
+  "files": [
+    {
+      "name": "SRW2_candidate_v2.zip.001",
+      "id": "11h-WN2jt8ATpPQ9f7gskq9NbbNJ5Nd3A",
+      "bytes": 104857600,
+      "sha256": "51aa369e91256b165aec24304eacb8088b37dca337cf6798d5a0b398d58127b1",
+      "drive_full_byte_readback": true,
+      "shared": false
+    },
+    {
+      "name": "SRW2_candidate_v2.zip.002",
+      "id": "1afC0KeJoCNv29GXKNI4v9ZwmQ-LpiQke",
+      "bytes": 104857600,
+      "sha256": "4c3d431ca58e2db38eeba50a778149b7065a02a43751f276677344c9de020420",
+      "drive_full_byte_readback": true,
+      "shared": false
+    },
+    {
+      "name": "SRW2_candidate_v2.zip.003",
+      "id": "1lS61wN65qZYwTkpw_2gmHSjkMV8uR3Wn",
+      "bytes": 104857600,
+      "sha256": "a07fbcf5ff74dba32bc01d29f555f4aea87b56f32e2987e0b49b48b5f136782b",
+      "drive_full_byte_readback": true,
+      "shared": false
+    },
+    {
+      "name": "SRW2_candidate_v2.zip.004",
+      "id": "1jzSM0CYaZzZbGK9-4tqzaKV4hitOmeir",
+      "bytes": 32970109,
+      "sha256": "d1eba6e4fe9ecd4869ec42f2530d44f25f5739794668c0142521bac03485e59f",
+      "drive_full_byte_readback": true,
+      "shared": false
+    },
+    {
+      "name": "README.txt",
+      "id": "1eVg9hgpo_NiDsMCiCV-KqTNUZ-8n-gT2",
+      "bytes": 1600,
+      "sha256": "6a8e47512ff9dbf3d441bd30e8debcafbd3f07b9f1a4eebb646fdf7f3bc0d3a9",
+      "drive_full_byte_readback": true,
+      "shared": false
+    },
+    {
+      "name": "MANIFEST.json",
+      "id": "10ooZNXppdFvwlLehiN-jEkdGjoGLM9Wu",
+      "bytes": 14428,
+      "sha256": "2a767967ecc9a9cd833deda1a6c1650adc11fd6b7bd9f15e0155cb6f38663632",
+      "drive_full_byte_readback": true,
+      "shared": false
+    },
+    {
+      "name": "PARTS.json",
+      "id": "1xfx6SGB1J3tMhHp_jqVeTpPINc8Hq1SI",
+      "bytes": 856,
+      "sha256": "ad73172d7b25b43c00f255f25e86364773d39252b0d0b39368e83694df2552fd",
+      "drive_full_byte_readback": true,
+      "shared": false
+    }
+  ],
+  "v1_preserved": true,
+  "first_upload_timeout": "No v2 file in two folder reads; one same-tool retry succeeded"
+}
