@@ -35,3 +35,5 @@ Gitには自作ソース・再現手順・要件・hash・集約検証のみを�
 [loader](implementation/loader/README.md) と [新規出力専用media writer](implementation/media/README.md) のSRW2専用基盤を追加。原BOOT全hash・preimage・全領域所有権を必須とし、既存原本を上書きしない。loaderモデル11ケース＋2境界、CRC実命令モデル8長さ、原入力4負例、media合成8件、hook target decode4件を確認。ゲーム機能の統合・CHD生成・本人実動はまだ未完了です。
 
 [音楽raw cache部品](analysis/music-cache/README.md) と [MAP開始の限定索引部品](analysis/map-start-index/README.md) はSRW2原処理のbindingを独立に照合し、原callerを使うモデル・負例・独立レビューを完了。共有status storeへの別入口とSDK補助busyをレビューで発見して修正済みです。まだ統合前で、cold init・root reset無効化・全hook/領域監査を完了条件に残しています。実音声・性能・ゲーム動作の検証ではありません。
+
+[演出部品](analysis/presentation/README.md) は第2次の8ナレーション分岐・mode10限定R1・MAP背景上のタイトル（音声/待ち/fade）を用意。元callback等価64ケース、R1合成10ケース、MAP描画flag原命令18ケース、分岐/差分/負例を確認しました。全33タイトル描画jobsは維持し、英語・人物・MAP兵器cut-in除去は初回未収録です。戦闘skipの固有副作用・所有権監査後に統合します。

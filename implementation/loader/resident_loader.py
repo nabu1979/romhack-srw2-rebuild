@@ -79,7 +79,7 @@ def exe(body,base,entry,stack=0x801fff00):
     return bytes(h)+body
 
 def make_contract(target, expected_sha, aux, patches, aux_base, reserved_end, init_entry=None):
-    need(expected_sha in {'da592e34cdfb8e254f2cb5f89aef9063a194cbeab6395c29278ffa21dae84928'} and sha(target)==expected_sha,'Exact original SRW2 BOOT')
+    need(expected_sha in {'da592e34cdfb8e254f2cb5f89aef9063a194cbeab6395c29278ffa21dae84928','6dfebcfa165ee2d50824381902ee61ee1f92dc060ed1ce32e0ed96427ec761b8'} and sha(target)==expected_sha,'Exact original or reviewed title/fade SRW2 BOOT')
     need(target[:8]==b'PS-X EXE','PS-X EXE header')
     entry,gp,load,size=struct.unpack_from('<IIII',target,0x10)
     need((entry,load,size)==(0x80053bc8,0x80010000,0x12b800),'Exact original load geometry')
