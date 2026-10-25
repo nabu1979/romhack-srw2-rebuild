@@ -4,7 +4,7 @@ PS1版『第2次スーパーロボット大戦』のゲームシステムを維�
 
 ## 現在地（2026-10-25）
 
-**初回候補のソース統合・独立監査・新規BIN媒体生成まで完了。CHD生成・verify・再展開両track全byte一致まで完了しました。エミュ実動・本人試用は未確認で、完成版とは扱いません。**
+**初回候補のソース統合・独立監査・新規BIN媒体生成まで完了。CHD生成・verify・再展開両track全byte一致まで完了しました。本人の初回v1試用で、プロローグ早送りと戦闘スキップが正常に動作したとの報告を受領しました（試した範囲に限る）。その他の実動や全体完成は未確認です。**
 
 - 原プロローグ8ナレーション分岐を除外、mode10のR1保持中は最大6更新。
 - MAP背景上のタイトル、音声抑止・hold/fade短縮。全33描画jobsは保持。
@@ -33,6 +33,8 @@ Gitには自作ソース・再現手順・要件・hash・集約検証のみを�
 原版の識別と媒体所有範囲：[ORIGINAL_BASELINE](docs/ORIGINAL_BASELINE.md)。ロード基盤は原BOOT全hash・全body CRCとhook preimageを必須にする方針で、合成モデル検証とゲーム実動を区別します。
 
 ## 検証の区別
+
+本人message `1792969925.465869` の確認対象は**プロローグ早送り・戦闘スキップのみ**。[本人試用記録](docs/CANDIDATE_V1.md#本人の初回試用2026-10-25)を参照。全MAP・全技能、タイトル演出、音楽cacheの実音声/性能、限定索引、保存等の合格へ拡張しません。
 
 [loader](implementation/loader/README.md)、[media writer](implementation/media/README.md)、[演出](analysis/presentation/README.md)、[戦闘skip](analysis/battle-skip/README.md)、[音楽](analysis/music-cache/README.md)、[索引](analysis/map-start-index/README.md)を統合済み。部品文書に残る「未統合」は部品検証時点の記録で、現在の統合状態はこのREADMEと[統合記録](docs/INTEGRATION.md)を正とします。
 
