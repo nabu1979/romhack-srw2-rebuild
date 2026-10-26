@@ -8,7 +8,6 @@
   "raw_and_overall_chd_sha1_verified": true,
   "roundtrip_both_tracks_all_bytes_equal": true,
   "audio_pregap_frames": 150,
-  "runtime_verified": false,
   "v1_reported_normal": [
     "prologue fast-forward",
     "battle skip"
@@ -320,5 +319,16 @@
       "output_sha256": "61780a202f4d52b7633ef17c39019f73773384c809719d06da2710f9dc846934",
       "whole_output_reread": true
     }
-  }
+  },
+  "runtime_status": "user_reported_all_normal_in_tested_scope",
+  "acceptance": {
+    "status": "completed_and_accepted",
+    "slack_thread": "1792927588.726589",
+    "slack_message": "1792974055.982999",
+    "date_utc": "2026-10-26",
+    "report": "すべて正常に動作している。完成品として受領する。repo更新して",
+    "scope": "User-tested scope; not exhaustive all-map/all-skill/campaign coverage or measured music performance",
+    "artifact_names_and_bytes_unchanged": true
+  },
+  "media_record_scope": "Nested media object is the unchanged build-time verification snapshot; runtime_verified=false and chd_generated=false there describe that stage, not current acceptance. Drive manifest remains unchanged."
 }

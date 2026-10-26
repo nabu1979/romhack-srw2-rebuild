@@ -1,6 +1,6 @@
-# SRW2 candidate v2 — タイトルだけの追加修正
+# SRW2 v2 — 完成品受領済み（既存配布名candidate_v2）
 
-v1で本人が正常確認したプロローグ早送り・戦闘skipの処理は保持。新たに本人が確認した英語表示の除去と、タイトル終了→MAP復帰の暗転除去だけを収録する候補。v2自体のゲーム実動は未確認。
+v1で本人が正常確認したプロローグ早送り・戦闘skipの処理は保持。新たに本人が確認した英語表示の除去と、タイトル終了→MAP復帰の暗転除去だけを追加収録したv2。本人の全正常報告により完成品として正式採用済み。
 
 ## 原ゲームpayload差分：v1から8 bytes
 
@@ -35,10 +35,16 @@ MAP_EFFの全CRCが変わるためHP captureの期待CRC、loaderのBOOT/core CR
 
 CHD `SRW2_candidate_v2.chd`、347526543 bytes。SHA256 `511a3a5bbdf71bc7e1282efdd81a55b8af98181074b87fa0e072e416883dd6e4`。raw/overall CHD verifyと再展開両track全byte一致、原本逆復元、音声不変、pregap150frames保持を再確認。v1比較では4sectorのみ（原gamepayload8 bytes、resident期待CRC4 bytes、wrapper CRC12 bytesとsector parity）。ZIP全CRCと4parts再連結hashも確認。[媒体manifest](CANDIDATE_V2_MANIFEST.json)。
 
-source commit `29e388d54dbf86621bec7a92399c6c973dd83fe0` の19変更本文とGit blob hashをreadback。check-runsは0件でCI合格とは扱わない。v2の実ゲーム表示は未確認。
+source commit `29e388d54dbf86621bec7a92399c6c973dd83fe0` の19変更本文とGit blob hashをreadback。check-runsは0件でCI合格とは扱わない。これは配布前の静的・媒体検証記録であり、その後の本人実動報告・完成受領は下記のとおり。
 
 ## 非公開配布完了
 
 [agent-work](https://drive.google.com/drive/folders/1Z9fN7XbG5UWFNosxK2Uy8aZMbdjrTtbn)へv2の4parts、README、MANIFEST、PARTSを新規保存。全7ファイルを再取得して全byte一致、shared=false・ownerのみを確認。[Drive照合記録](CANDIDATE_V2_DRIVE.json)。初回001 uploadはtimeoutとなったが、一覧2回でv2未作成を確認して同じ正規toolを一度再試行し成功。重複・上書き・公開共有なし。
 
-v1のCHD/ZIP/配布ファイルは保持。v2はcold bootで試用し、旧版エミュstateは流用しない。英語のみ非表示・日本語保持・終了時MAPが暗くならないことと、その後の操作・早送り/skipを優先確認する。
+v1のCHD/ZIP/配布ファイルは比較基準として保持。利用時は8 MiB設定・cold bootとし、旧版エミュstateは流用しない。配布時は英語のみ非表示・日本語保持・終了時MAPが暗くならないこと、その後の操作・早送り/skipを優先確認事項とした。
+
+## 本人の完成品受領（2026-10-26）
+
+2026-10-26、本人はSlack thread `1792927588.726589`、message `1792974055.982999` で「すべて正常に動作している。完成品として受領する。repo更新して」と報告。v2を本人の試した範囲で全正常・完成品受領済みとして正式採用する。全MAP・全技能・全campaignの網羅試験や音楽性能の定量測定まで保証するものではない。
+
+追加実装・再出力・改名は不要。完成媒体は上記SHA256の同一CHDで、既存配布名 `SRW2_candidate_v2.chd` と分割ZIP名を保持する。今回の変更はrepo文書のみ。Drive上のREADME/MANIFEST/PARTSとZIP内説明は配布時点の記録としてそのまま保持し、その「候補」「未確認」は現在の受領状態ではない。原本・v1・v2の媒体、ファイル名、共有権限は変更しない。

@@ -60,5 +60,11 @@
     }
   ],
   "v1_preserved": true,
-  "first_upload_timeout": "No v2 file in two folder reads; one same-tool retry succeeded"
+  "first_upload_timeout": "No v2 file in two folder reads; one same-tool retry succeeded",
+  "acceptance": {
+    "status": "completed_and_accepted",
+    "slack_message": "1792974055.982999",
+    "artifact_names_and_bytes_unchanged": true,
+    "record": "Existing candidate_v2 names and all Drive files retained; distribution README and manifest remain build-time snapshots. Current acceptance is documented in CANDIDATE_V2.md."
+  }
 }
