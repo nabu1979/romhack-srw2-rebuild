@@ -2,9 +2,11 @@
 
 PS1版『第2次スーパーロボット大戦』のゲームシステムを維持し、SRW3・EXと同じ観点で操作・表示・読込みを改善するプロジェクトです。
 
-## 進行中（2026-11-03）：F方式統一 v3
+## 試用版配布済（2026-11-03）：F方式統一 v3
 
 本人の追加指示 `1793666197.025549` に基づく[調査・限定変更・検証](analysis/f-style-v3/README.md)。受入済v2は変更せず保持する。新v3は試用段階であり、本人の実画面確認・完成受入は未了。BGM準備→確認UIは原SRW2で既にFと同じため変更せず、MISS/hit0とF表示metadataの差分に限定する。
+
+[v3配布フォルダ](https://drive.google.com/drive/folders/1c-ai-SgvmMioObQVnRSWD3eHUZSATH7Y)にソースZIP・試用CHD入り4分割ZIP・説明書・検証情報（全8件）を保存。全件のDrive全byte読戻し・再結合ZIP CRC・CHD SHA一致とowner-onlyを確認済み。[配布識別記録](analysis/f-style-v3/DISTRIBUTION.json)。原v2は保持、実画面確認・v3完成受入は未了です。
 
 ## 現在地（2026-10-26）：v2完成品受領済み
 

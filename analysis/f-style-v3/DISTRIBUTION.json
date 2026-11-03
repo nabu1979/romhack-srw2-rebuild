@@ -1,0 +1,99 @@
+{
+  "schema": "srw2-f-style-v3-distribution",
+  "status": "trial_pending_user_acceptance",
+  "source_commit": "3dd8085349af968a84d6e85db5f12edf219f8616",
+  "authorization_slack_message": "1793668932.322139",
+  "folder_id": "1c-ai-SgvmMioObQVnRSWD3eHUZSATH7Y",
+  "folder_url": "https://drive.google.com/drive/folders/1c-ai-SgvmMioObQVnRSWD3eHUZSATH7Y",
+  "files": [
+    {
+      "name": "SRW2_F_style_v3_source.zip",
+      "id": "12f16B9EAhvuwPbZJaveoZG2yDEQ34Rog",
+      "url": "https://drive.google.com/file/d/12f16B9EAhvuwPbZJaveoZG2yDEQ34Rog/view?usp=drivesdk",
+      "bytes": 237722,
+      "sha256": "d3c9a8f69254612fab4dc0e3ae195ab62f002957c606d4297a1d93b42e9737ea",
+      "shared": false,
+      "owner_only": true,
+      "full_byte_readback": true
+    },
+    {
+      "name": "README.txt",
+      "id": "1R2dy4_6cn1PGahidtJU0PtOGR1M_NKpJ",
+      "url": "https://drive.google.com/file/d/1R2dy4_6cn1PGahidtJU0PtOGR1M_NKpJ/view?usp=drivesdk",
+      "bytes": 1849,
+      "sha256": "95ccd0a1ab1ea29c04b7514299b5dcce473fde4694a4380e9da945b26bb5e0d2",
+      "shared": false,
+      "owner_only": true,
+      "full_byte_readback": true
+    },
+    {
+      "name": "VERIFICATION.json",
+      "id": "1uCv57RqzIxnTmeW2TzUSdSJUklpZg19v",
+      "url": "https://drive.google.com/file/d/1uCv57RqzIxnTmeW2TzUSdSJUklpZg19v/view?usp=drivesdk",
+      "bytes": 750,
+      "sha256": "1ba455c4974263c6816ca20c0a16a8c5ba1ad48ca01e75ec396de7a65cd58366",
+      "shared": false,
+      "owner_only": true,
+      "full_byte_readback": true
+    },
+    {
+      "name": "PARTS.json",
+      "id": "1Xhu0SG0X5P8DWKQGBiPc1Oi63rNplqe-",
+      "url": "https://drive.google.com/file/d/1Xhu0SG0X5P8DWKQGBiPc1Oi63rNplqe-/view?usp=drivesdk",
+      "bytes": 953,
+      "sha256": "29d59f14a3f160e761ab7659337b6c1a2a1202e81b004f39d9acb27017a4b8bb",
+      "shared": false,
+      "owner_only": true,
+      "full_byte_readback": true
+    },
+    {
+      "name": "SRW2_F_style_v3.zip.001",
+      "id": "1n1gGZuF-iPIvbSVODFytnNKrzh6aO818",
+      "url": "https://drive.google.com/file/d/1n1gGZuF-iPIvbSVODFytnNKrzh6aO818/view?usp=drivesdk",
+      "bytes": 104857600,
+      "sha256": "a9c44b9df8766b4bb333d08720c90e85d00fd9dad480691763a1cc9431685f43",
+      "shared": false,
+      "owner_only": true,
+      "full_byte_readback": true
+    },
+    {
+      "name": "SRW2_F_style_v3.zip.002",
+      "id": "1ioKHmiFsxjTKs5stCpZ7_m9_9F7dxcMj",
+      "url": "https://drive.google.com/file/d/1ioKHmiFsxjTKs5stCpZ7_m9_9F7dxcMj/view?usp=drivesdk",
+      "bytes": 104857600,
+      "sha256": "517f036a57364559f198b1290a792a3de84b3bbcaa17a818a65d3d343224b045",
+      "shared": false,
+      "owner_only": true,
+      "full_byte_readback": true
+    },
+    {
+      "name": "SRW2_F_style_v3.zip.003",
+      "id": "13h1aSuTc0d6-SB1kaMjsEZw87KWs9XTu",
+      "url": "https://drive.google.com/file/d/13h1aSuTc0d6-SB1kaMjsEZw87KWs9XTu/view?usp=drivesdk",
+      "bytes": 104857600,
+      "sha256": "4537cbc8be30d1a2e9fc527af7eae7cc87f3d385c06ff650b59b41e15f46ed61",
+      "shared": false,
+      "owner_only": true,
+      "full_byte_readback": true
+    },
+    {
+      "name": "SRW2_F_style_v3.zip.004",
+      "id": "1i1S_Wb6Kp6U5EwheFSlj4SvOiun7Sm-3",
+      "url": "https://drive.google.com/file/d/1i1S_Wb6Kp6U5EwheFSlj4SvOiun7Sm-3/view?usp=drivesdk",
+      "bytes": 32957000,
+      "sha256": "dd6186b07bf3da84f19ba05e439dd212874e32a8581712243a590a2acd3cae23",
+      "shared": false,
+      "owner_only": true,
+      "full_byte_readback": true
+    }
+  ],
+  "v2_preserved": true,
+  "sharing_unchanged": true,
+  "source_zip_clean_rebuild_matches": true,
+  "split_zip_recombined_crc_and_chd_sha_verified": true,
+  "chd_sha256": "22d75ee352fde15a2a7fe733a2b4cd26855f7cb69e73c429f67bbf786908e981",
+  "chd_bytes": 347526859,
+  "runtime_verified": false,
+  "metadata_record_authorization_slack_message": "1793669538.884139",
+  "repository_visibility_verified": "private"
+}
