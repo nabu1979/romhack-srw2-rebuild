@@ -1,6 +1,7 @@
-# F方式表示への統一 — v3試用準備（2026-11-03）
+# F方式表示への統一 — v3研究結果（2026-11-03）
 
 正本指示: Slack thread `1792927588.726589`, message `1793666197.025549`。
+本人動作確認: 2026-11-03、[原文と確認範囲](../../docs/VALIDATION.md)。配布時検証と本人報告を区別する。
 基準: 完成受入v2 main `f24a5b130d9b2c3268012328ad1bc5c77d1992e3`。
 
 ## 実コードで確認した変更不要部分
@@ -30,7 +31,7 @@ MISSの644B descriptor全域を保存復元する。既存238B分は従来META�
 
 `verify_preparation.py 原BOOT`、`verify_atlas.py 原EFFECT 原MAP_EFF` は原データを私的領域から読むだけで、Gitに原素材を含めない。`analysis/result-display/test_f_style.py` は emitted MIPS のMISS/zero/二側/撃破抑止/全descriptor復元/不正pointer・metadata拒否を検証する。既存回帰も実行する。
 
-静的/モデル合格は実画面合格ではない。native描画calleeをstubにしたモデルを含む。8MiB DuckStation cold bootで通常/移動後/反撃、命中/MISS/hit0/防御/回避/撃破/連続戦闘、通常との混在を試用し、元資源・報酬・イベント・保存とFの実表示を確認する。旧版エミュレーターstateは流用しない。完成受入v2を保存し、新版は本人受入まで試用品とする。
+静的/モデル合格は実画面合格ではない。native描画calleeをstubにしたモデルを含む。8MiB DuckStation cold bootで通常/移動後/反撃、命中/MISS/hit0/防御/回避/撃破/連続戦闘、通常との混在を試用し、元資源・報酬・イベント・保存とFの実表示を確認する。旧版エミュレーターstateは流用しない。完成受入v2を保存する。v3は本人の動作確認報告あり。ただし個別ケースの実施一覧や網羅合格は未提示。
 
 ## 再現・回帰
 
@@ -44,3 +45,4 @@ MISSの644B descriptor全域を保存復元する。既存238B分は従来META�
 他の既存テストは従来どおり原BOOT等を引数または `SRW2_WORK_ROOT/private/identity/BOOT.bin` に与える。loader test は `--support implementation/loader`。全27 test moduleの結果はTESTS.json、原採用機能保全はPRESERVATION.jsonに保存。原ゲーム描画・CD/DMA/SDK呼出を全実行するものではない。
 
 生成は従来 `implementation/build_core.py --boot … --map … --scenario … --title-revision v2 --out /private/新規出力`。`title-revision v2` は採用済タイトルを選ぶ値で、今回の戦闘表示v3番号とは別。今回も原BOOT入力が必須で、完成CHDから得た改造BOOTを渡さない。
+

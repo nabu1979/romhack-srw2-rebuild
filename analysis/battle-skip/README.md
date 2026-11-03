@@ -1,8 +1,9 @@
 # SRW2 conservative battle skip
 
 Self-authored MIPS emitters for the original PS1 SRW2 gameplay path on an 8 MiB
-emulator. No game assets or original-ROM payloads are included. This is a static
-and component-model validated candidate, **not emulator-tested gameplay success**.
+emulator. No game assets or original-ROM payloads are included. The current integration is v3; see [F-style changes](../f-style-v3/README.md).
+The tests below provide static/component-model evidence, not independent emulator execution.
+[User validation](../../docs/VALIDATION.md) is recorded separately.
 
 ## Scope
 
@@ -70,3 +71,4 @@ operations of the skipped scene scripts are not exhaustively executed. Runtime
 HP glyph appearance/timing, all maps and skills, and asynchronous original-game
 interactions still require testing. Preserve ordinary-admission fallback rather
 than broadening accepted modes to conceal an unsupported case.
+

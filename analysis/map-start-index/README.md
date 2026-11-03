@@ -1,6 +1,6 @@
 # SRW2 MAP-start EFFECT index reuse
 
-Component authored from accepted EX e6d8a371 design; every SRW2 binding below is independently decoded. Not integrated and not a game/runtime result.
+Component authored from accepted EX e6d8a371 design; every SRW2 binding below is independently decoded. Integrated in v1 and preserved through v3. The evidence below is component/native-model evidence, not an independent game/runtime result. See [validation](../../docs/VALIDATION.md).
 
 ## Proven scope
 
@@ -32,3 +32,4 @@ Potential saving: three repeated2048B header reads and setup/sync sequences in a
 All passed locally. Original BOOT is private test input, synthetic metadata supplies mutable test state. CD/SDK/game execution and timing are not tested. Caller must include cold init and root invalidation and authenticate bindings when building final media.
 
 For private-input tests, set `SRW2_WORK_ROOT` to a workspace containing `private/identity/BOOT.bin` and the verified private extraction. The default is the repository root. No private inputs are stored in Git.
+

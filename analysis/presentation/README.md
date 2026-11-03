@@ -3,7 +3,9 @@
 Original identity: SLPS_024.06, BOOT SHA256
 `da592e34cdfb8e254f2cb5f89aef9063a194cbeab6395c29278ffa21dae84928`.
 Self-authored sources only; private original bytes remain outside the repo.
-No media written and no game runtime success claimed.
+These components are integrated. v2 adds English-title and exit-fade changes,
+preserved in v3. See [English title](ENGLISH_TITLE_V2.md),
+[exit fade](TITLE_EXIT_V2.md), and [validation](../../docs/VALIDATION.md).
 
 ## Opening narration
 
@@ -69,11 +71,11 @@ coordinates, signals and remaining scripts remain intact.
 requests group377 and returns6001. Raw caller search: SCE none; MAP_EFF1826 is
 the title command, while5A80/5AB2 are operand bytes inside81/0D texture commands;
 BOOT1C78C is integer-table value1F81. This is static scope evidence, not an
-all-dynamic-path claim. Independent review should resolve any scope concern
-before integration of handler-level suppression.
+all-dynamic-path claim. Integration review retained this bounded handler-level suppression.
 
-**English-title suppression is not implemented or claimed.** SRW2 title
-jobs differ substantially from EX; English-title attribution remains unproven.
+**The initial v1 recipe below retained English-title drawing.**
+The current v2/v3 recipe independently identifies and disables only its
+two draw-enable sites; see [the evidence](ENGLISH_TITLE_V2.md).
 Title character-cut-in removal is not applicable: the user confirmed no such
 cut-in exists in SRW2 (Slack message1792967603.831849). Related work is stopped.
 Retaining them is safer than suppressing Japanese title or shared palette work.
@@ -136,8 +138,8 @@ static native behavior evidence, not a claim of visual emulator verification.
   is required.
 - Independent reviewer additionally ran64 original/emitted ordinary callback
   cases with caller-save havoc. These and10 synthetic callback cases are
-  model tests, not actual game execution. Runtime checks remain pending.
-- Initial candidate omits unproven English-title removal.
+  model tests, not actual game execution. User validation is recorded separately; these tests do not execute the game.
+- The initial v1 recipe omits English-title removal; v2/v3 uses the separately verified recipe.
   Title character-cut-in removal is not applicable to SRW2.
   MAP weapon character-cut-in suppression is not applicable to SRW2. No further sprite decode is
   required to integrate this conservative initial scope.
@@ -147,3 +149,4 @@ static native behavior evidence, not a claim of visual emulator verification.
   no load hazards, common6002 return. This also uses the local model dependency.
 
 Production relocation re-ran all tests, including `test_prologue_equivalence.py BOOT.bin` (64 cases). Parent independently inspected the dedicated voice leaf, relative background bypass, MAP flag native setter/reader, and exact wait/fade/cleanup boundaries. No title job was removed.
+

@@ -1,6 +1,6 @@
 # SRW2 music raw-cache component (2026-10-25)
 
-Self-authored component adapted from accepted EX source at e6d8a371f3387f980c18051faa42722708fa0c6d. SRW2 original BOOT is pinned to da592e34cdfb8e254f2cb5f89aef9063a194cbeab6395c29278ffa21dae84928 (SLPS_024.06). No global address delta was used. Not yet integrated or runtime-tested.
+Self-authored component adapted from accepted EX source at e6d8a371f3387f980c18051faa42722708fa0c6d. SRW2 original BOOT is pinned to da592e34cdfb8e254f2cb5f89aef9063a194cbeab6395c29278ffa21dae84928 (SLPS_024.06). No global address delta was used. Integrated in v1 and preserved through v3. Component tests are not independent game/runtime tests; see [validation](../../docs/VALIDATION.md).
 
 ## Independently decoded original contracts
 
@@ -15,7 +15,7 @@ Only successful immutable sector-rounded bytes are retained, under namespace2/fi
 
 ## Reservation
 
-Code pool80208000..8020C000, bridge8020C000..8020D000, observer8020D000..8020D100, init8020D100..8020D200. Metadata80210000..80210C20, state80214000..80214050, generations80214100..80214120, payload80300000..80800000. These exactly match parent reference-ex implementation/layout.py authored reservations, not original-game addresses. Parent whole-core review and cold init/8MiB probing remain required.
+Code pool80208000..8020C000, bridge8020C000..8020D000, observer8020D000..8020D100, init8020D100..8020D200. Metadata80210000..80210C20, state80214000..80214050, generations80214100..80214120, payload80300000..80800000. These exactly match parent reference-ex implementation/layout.py authored reservations, not original-game addresses. Whole-core review, cold init and 8MiB probing are part of the integrated builder. Keep these requirements when rebuilding.
 
 ## Verification
 
@@ -28,3 +28,4 @@ This is not a CPU emulator of the full game; CD DMA, SDK and SPU playback are no
 The first component replaced A24C/A250, but independent review found original jump80059AD4→8005A250 with delay v1=80. That failed design is superseded. Current hook is8005A248 jump /8005A24C replayed originaladdu v0,v0,v1. Bridge sets status8A for successful completion; original sharedstore8005A250 is untouched. `test_completion_seam.py` scans all original direct jump/call/branch targets (no direct entryA248/A24C), and compares original/patched59AB0→59AD4→A250→A474 for all8 slots: allregisters/memory/writes match, status80 and queue decrement preserved, no cache code executes. The SDK auxiliary busy guard was also added after review. Latest bridge is1520B; earlier1496B results are superseded. These regressions strengthen source/model evidence, not game testing.
 
 For private-input tests, set `SRW2_WORK_ROOT` to a workspace containing `private/identity/BOOT.bin` and the verified private extraction. The default is the repository root. No private inputs are stored in Git.
+

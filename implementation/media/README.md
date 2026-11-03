@@ -1,6 +1,6 @@
 # SRW2媒体境界とloader独立確認
 
-2026-10-25。媒体改変はまだ実行しない。自作EX媒体工具の共通sector式とstream writerを再利用し、SRW2の原入力を独立照合した。
+媒体writerの原版境界・再現契約。v1〜v3の媒体検証は完了し、[現行再現手順](../../docs/REPRODUCING.md)と[本人確認](../../docs/VALIDATION.md)を別記する。自作EX媒体工具の共通sector式とstream writerを再利用し、SRW2の原入力を独立照合した。
 
 ## 確認済み
 
@@ -16,7 +16,7 @@
 
 SRW2原BOOTはload `80010000`、load size `12B800`、end `8013B800`。staging `801E0000..801E8000` とwrapper code `801E8000..801E9000` に非重複。元stack `801FFFF0` も別範囲。wrapperはBIOS読込みをlowRAM stagingへ限定してCRC後にcoreへコピーし、全patch preimageを先に検査する。probeは専用wordを4bankで保存して逆順復元、2MiBではauxを読まず原targetへ戻る。原target/header破損は停止、aux破損は元targetへfallback。flushはresident init前とhandoff前。
 
-今回レビューで追加の構造不具合は発見していないが、原版実動／BIOS／IRQ/DMAの実環境確認ではない。core initが失敗せず戻ること、全layout非競合、最終BOOT変換hashとloader契約の一致は統合側の責務。loader make_contractは現在原BOOTだけを許可しているため、presentation BOOTを使う場合は独立レビュー済み変換のhashを明示的に追加する必要がある。任意hashを通す緩和にしない。
+今回レビューで追加の構造不具合は発見していないが、原版実動／BIOS／IRQ/DMAの実環境確認ではない。core initが失敗せず戻ること、全layout非競合、最終BOOT変換hashとloader契約の一致は統合側の責務。loader make_contractは原BOOTと独立レビュー済みpresentation変換hashを明示的に許可する。新たな変換を加える場合も同じ独立照合が必要。任意hashを通す緩和にしない。
 
 ## 統合BUILD契約
 
@@ -51,3 +51,4 @@ python apply_media.py --track1 /private/track1.bin --track2 /private/track2.bin 
 ```
 
 出力名は固定の `track1.bin`, `track2.bin`, `candidate.cue`, `PLAN.json`, `MANIFEST.json`。既存outputは拒否。`BUILD.json`, `CORE.bin`, `WRAP.EXE`とreplacement artifactはhash一致と前後fingerprint一致を必須とする。上記pathは例示で、実際の既存private入力と新規outputを明示する。
+

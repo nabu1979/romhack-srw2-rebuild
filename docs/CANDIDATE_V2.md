@@ -39,7 +39,7 @@ source commit `29e388d54dbf86621bec7a92399c6c973dd83fe0` の19変更本文とGit
 
 ## 非公開配布完了
 
-[agent-work](https://drive.google.com/drive/folders/1Z9fN7XbG5UWFNosxK2Uy8aZMbdjrTtbn)へv2の4parts、README、MANIFEST、PARTSを新規保存。全7ファイルを再取得して全byte一致、shared=false・ownerのみを確認。[Drive照合記録](CANDIDATE_V2_DRIVE.json)。初回001 uploadはtimeoutとなったが、一覧2回でv2未作成を確認して同じ正規toolを一度再試行し成功。重複・上書き・公開共有なし。
+[agent-work](https://drive.google.com/drive/folders/1Z9fN7XbG5UWFNosxK2Uy8aZMbdjrTtbn)へv2の4parts、README、MANIFEST、PARTSを新規保存。全7ファイルを再取得して全byte一致、shared=false・ownerのみを確認。[Drive照合記録](CANDIDATE_V2_DRIVE.json)。重複・上書き・公開共有なし。
 
 v1のCHD/ZIP/配布ファイルは比較基準として保持。利用時は8 MiB設定・cold bootとし、旧版エミュstateは流用しない。配布時は英語のみ非表示・日本語保持・終了時MAPが暗くならないこと、その後の操作・早送り/skipを優先確認事項とした。
 
@@ -48,3 +48,4 @@ v1のCHD/ZIP/配布ファイルは比較基準として保持。利用時は8 Mi
 2026-10-26、本人はSlack thread `1792927588.726589`、message `1792974055.982999` で「すべて正常に動作している。完成品として受領する。repo更新して」と報告。v2を本人の試した範囲で全正常・完成品受領済みとして正式採用する。全MAP・全技能・全campaignの網羅試験や音楽性能の定量測定まで保証するものではない。
 
 追加実装・再出力・改名は不要。完成媒体は上記SHA256の同一CHDで、既存配布名 `SRW2_candidate_v2.chd` と分割ZIP名を保持する。今回の変更はrepo文書のみ。Drive上のREADME/MANIFEST/PARTSとZIP内説明は配布時点の記録としてそのまま保持し、その「候補」「未確認」は現在の受領状態ではない。原本・v1・v2の媒体、ファイル名、共有権限は変更しない。
+

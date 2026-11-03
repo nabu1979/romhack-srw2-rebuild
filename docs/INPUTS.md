@@ -1,6 +1,6 @@
 # 入力場所と確認状態
 
-確認日：2026-10-25。初回のメタデータ確認と、後続の開始指示による取得・検証を分けて記録する。
+確認日：2026-10-25。原4parts・ZIP CRC・CHD verify・track展開・原BOOT識別まで完了。入力識別値と検証根拠を記録する。
 
 ## 確定した階層
 
@@ -21,15 +21,11 @@
 | [Dai-2-Ji Super Robot Taisen (JP).zip.003](https://drive.google.com/file/d/17Tjfdo7UPqYGOmN65PB5hZy6xWVDNvIb/view?usp=drivesdk) | 104857600 | application/octet-stream |
 | [Dai-2-Ji Super Robot Taisen (JP).zip.004](https://drive.google.com/file/d/1nZlEpjxFdRmRFwCbkgb_j3EsmAHAKtRi/view?usp=drivesdk) | 32736507 | application/octet-stream |
 
-合計 **347,309,307 bytes**（Driveメタデータ値の合算）。ファイル名と拡張子から分割ZIPとして記録したもので、結合・ZIP CRC・内部ファイルはまだ検証していない。全4件のsharedはfalse。個別ACL監査は未実施で、権限変更はしていない。
+合計 **347,309,307 bytes**（Driveメタデータ値の合算）。結合・ZIP CRC・内部CHDの検証値は後段を参照。全4件のsharedはfalse。個別ACL監査は未実施で、権限変更はしていない。
 
-## 訂正と未確認事項
+## 入力識別の注意
 
-初回はsearchで0件となったため未検出と記録したが、専用list_folderで4件を確認できた。探索手段の不足であり、本人の配置誤りや入力不在ではない。今後、検索0件だけでフォルダが空と判断しない。
-
-初回のメタデータ応答にはSHA256等が含まれなかった。開始後のローカル計算値は後段に記録。ファイル名の(JP)だけで地域・版を確定しない。ROM内容、BOOT、volume、track/CUE構成、CRC、SHA256は実装開始指示後の識別対象。
-
-初回文書整備時はダウンロード・展開等を行っていなかった。開始後の取得は後段のとおり。ROM実行、アップロード、フォルダ作成、移動、削除、共有変更は未実施。将来の成果物保存先も今回新設・確定しない。Gitへ媒体・抽出素材・raw RAM等を追加しない。
+検索0件だけで入力不在と判定しない。専用フォルダ一覧と個別parent IDで確認する。ファイル名の(JP)ではなく、原版hash・volume・BOOTで識別する。原媒体・抽出素材・raw RAM等はGitへ保存しない。
 
 ## 実作業開始後の検証（2026-10-25）
 
@@ -46,8 +42,4 @@
 
 既存Pythonで読んだ非圧縮ヘッダ/metadataはCHD v5（124B header）、hunk 19,584B、unit 2,448B、logical 602,629,056B。CHT2にはtrack1 MODE2_RAW / 232,520 frames、track2 AUDIO / 13,650 frames / pregap150が記録されていた。これはheaderの自己申告値であり、展開後track整合や音声保全の検証ではない。
 
-現環境にchdmanがなく、Debian公式mame-toolsを取得・SHA256確認・workspace内展開・実行する操作はauto-reviewで拒否された（外部工具の取得/実行が未承認との判定）。ダウンロードファイル・chdmanはworkspaceに存在せず、取得/実行成功とは扱わない。再試行・迂回せず具体承認待ち。CHD verify・track展開・BOOT/volume/地域版の識別・実装位置確定は未実施。原媒体は変更していない。
-
-### 工具の明示承認と展開完了
-
-本人message `1792955590.728839` の承認後、同じ取得/検証/局所展開を一度再試行して成功。Debian公式 mame-tools 0.276と必要なlibutf8proc3をworkspaceにのみ展開し、システム設定は変更していない。先の工具ブロックは解消した。原CHDのraw SHA1・overall SHA1 verifyに成功し、BIN/CUEへ展開、ISO/BOOTを読み取り識別した。詳細は[原版基準](ORIGINAL_BASELINE.md)。ゲーム実行はしていない。
+本人message `1792955590.728839` の工具実行承認後、Debian公式 mame-tools 0.276とlibutf8proc3をworkspace内に展開して使用。システム設定は変更していない。原CHDのraw SHA1・overall SHA1 verifyに成功し、BIN/CUEへ展開、ISO/BOOTを識別した。詳細は[原版基準](ORIGINAL_BASELINE.md)。この媒体検証はゲーム実行ではない。
