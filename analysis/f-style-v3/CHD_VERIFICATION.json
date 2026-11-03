@@ -1,0 +1,9 @@
+{
+  "schema": "srw2-v3-chd-verification",
+  "chd_bytes": 347526859,
+  "chd_sha256": "22d75ee352fde15a2a7fe733a2b4cd26855f7cb69e73c429f67bbf786908e981",
+  "raw_and_overall_sha1_verified": true,
+  "all_roundtrip_track_bytes_equal": true,
+  "audio_pregap_frames": 150,
+  "runtime_verified": false
+}

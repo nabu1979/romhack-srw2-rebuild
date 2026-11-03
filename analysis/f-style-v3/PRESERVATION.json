@@ -1,0 +1,22 @@
+{
+  "schema": "srw2-v3-adopted-feature-preservation",
+  "baseline_revision": "f24a5b130d9b2c3268012328ad1bc5c77d1992e3",
+  "baseline_57_sector_hashes_reproduce_accepted_v2": true,
+  "adopted_boot_map_scenario_output_unchanged": true,
+  "all_hook_sites_and_preimages_unchanged": true,
+  "changed_hook_destinations": {
+    "80070E80": "same existing window callback, relocated entry within display emitter"
+  },
+  "changed_core_components": [
+    "battle_control",
+    "result_display",
+    "init_lifecycle"
+  ],
+  "battle_control_change": "display prepare jal destination only",
+  "unrelated_core_components_unchanged": true,
+  "candidate_core_sha256": "6ab6cfb6318f5142335df81d225ee9621be69ed3eeac59195647d7c2af17a934",
+  "candidate_wrapper_sha256": "b600aecec0a724670ac4725d77efc1e9688a0b81c0dc3f838515303f10d6866b",
+  "candidate_track1_sha256": "1cbde6b2d2d19a9992ea03e8a3a28454ac189028e98b943264805d99ec329f8d",
+  "originals_unchanged": true,
+  "native_game_execution": false
+}

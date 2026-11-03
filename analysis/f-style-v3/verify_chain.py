@@ -1,0 +1,10 @@
+"""Authenticate original SRW2 linked descriptor traversal and packet budget."""
+from pathlib import Path
+import struct,hashlib,json,sys
+P=Path(__file__).resolve().parent
+b=Path(sys.argv[1]).read_bytes()
+assert hashlib.sha256(b).hexdigest()=='da592e34cdfb8e254f2cb5f89aef9063a194cbeab6395c29278ffa21dae84928'
+gates={0x800dd860:0x24050040,0x800dd874:0x00a01021,0x800dd878:0xafa20010,0x800dd8b8:0x0c016a1a,0x800de054:0x24050040,0x800de068:0x00a01021,0x800de06c:0xafa20010,0x800de088:0x0c016a1a,0x8005a868:0x27bdfff8,0x8005a87c:0x97af0018,0x8005a9dc:0xa46f0004,0x8005bb94:0x96060004,0x8005bb9c:0x0c01701c,0x8005c08c:0xa7a60048,0x8005c638:0x97a20060,0x8005c644:0x000218c0,0x8005c648:0x00621823,0x8005c64c:0x00031840,0x8005c650:0x006f1821,0x8005d268:0x9443000c,0x8005d26c:0x25efffff,0x8005d270:0x1060000a,0x8005d274:0xa7af0048,0x8005d278:0x97a20048,0x8005d280:0x10400006,0x8005d288:0x97af0060,0x8005d290:0x01e37821,0x8005d294:0x0801718e,0x8005d298:0xa7af0060,0x8005c3e0:0x9482000c,0x8005c3e8:0x01224821,0x8005c3ec:0x3124ffff,0x8005c3f0:0x000410c0,0x8005c3f4:0x00441023,0x8005c3f8:0x00021040,0x8005c3fc:0x004f1021,0x8005c400:0x9442000c,0x8005c408:0x1440ffcd}
+for pc,w in gates.items():assert struct.unpack_from('<I',b,pc-0x8000f800)[0]==w,hex(pc)
+r=dict(schema='srw2-miss-descriptor-chain-v1',boot_sha256=hashlib.sha256(b).hexdigest(),instruction_gates=len(gates),native_map_packet_capacity=64,miss_rows=46,descriptor_start=181,descriptor_end_exclusive=227,backing_capacity=512,chain='index += successor at descriptor+12; pointer = base + 14*index; successor zero terminates; remaining packet budget decremented each row',registered_count_not_checked_in_chain=True,preflight_requirement='header801525C4 u16 equals64; empty task/queue; descriptor backing capacity512; full644B lease restored',bounds_scan='C328..C408 walks successor, no registered-count comparison; authored final row successor0 required',render_loop='C638..D298 uses successor and remaining packet budget; registered count does not clip rows181..226',runtime_verified=False)
+print(json.dumps(r,indent=2))

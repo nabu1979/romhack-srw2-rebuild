@@ -1,0 +1,170 @@
+{
+  "schema": "srw2-f-style-v3-tests",
+  "test_modules": 27,
+  "all_pass": true,
+  "game_execution": false,
+  "results": [
+    {
+      "file": "analysis/battle-skip/test_control_component.py",
+      "code": 0,
+      "out": "{\n  \"schema\": \"srw2-uninstalled-control-synthetic-tests-v1\",\n  \"cases\": 104,\n  \"passed\": true,\n  \"sha256\": \"76ef16f3006bb90c2903a90f1d73083b8ee4043a3194e67298d2a801322aa0d5\",\n  \"bytes\": 2416,\n  \"media_changed\": false,\n  \"game_runtime_verified\": false,\n  \"input_issuer_implemented\": true,\n  \"gameplay_admission_implemented\": false,\n  \"display_implemented\": false\n}\n",
+      "err": ""
+    },
+    {
+      "file": "analysis/battle-skip/test_handoff.py",
+      "code": 0,
+      "out": "{\n  \"schema\": \"srw2-synthetic-full-handoff-v1\",\n  \"passed\": true,\n  \"original_calc_stub_calls\": 1,\n  \"original_commit_stub_calls\": 1,\n  \"postlude_resource_preserved\": true,\n  \"depth15_plus_nested16\": true,\n  \"native_game_runtime_verified\": false,\n  \"display_and_admission_are_stubs\": true,\n  \"media_changed\": false\n}\n",
+      "err": ""
+    },
+    {
+      "file": "analysis/battle-skip/test_index_root.py",
+      "code": 0,
+      "out": "PASS 7 index root cases: ACT/VALID clear, GEN+adjacent preserved, original load and ABI retained\n",
+      "err": ""
+    },
+    {
+      "file": "analysis/battle-skip/test_input_issuer.py",
+      "code": 0,
+      "out": "{\n  \"schema\": \"srw2-input-issuer-synthetic-v1\",\n  \"cases\": 88,\n  \"passed\": true,\n  \"bytes\": 1432,\n  \"sha256\": \"a2016b99557cb075e4ff993b9cacc862c166ac6002bf6ad6dbe1eef0b4392bb6\",\n  \"media_changed\": false,\n  \"runtime_verified\": false,\n  \"gameplay_admission_implemented\": false,\n  \"display_implemented\": false\n}\n",
+      "err": ""
+    },
+    {
+      "file": "analysis/battle-skip/test_lifecycle_component.py",
+      "code": 0,
+      "out": "{\n  \"schema\": \"srw2-commit-lifecycle-synthetic-v1\",\n  \"cases\": 49,\n  \"passed\": true,\n  \"bytes\": 1396,\n  \"sha256\": \"2f514f28ee44a887418ee58628e09a08cfffc66c353df9fc79719934b4f0f82c\",\n  \"display_is_stub\": true,\n  \"gameplay_admission_is_stub\": true,\n  \"runtime_verified\": false,\n  \"media_changed\": false\n}\n",
+      "err": ""
+    },
+    {
+      "file": "analysis/map-start-index/test_contract.py",
+      "code": 0,
+      "out": "{\n  \"schema\": \"srw2-map-start-index-contract-v1\",\n  \"checks\": 52,\n  \"passed\": true,\n  \"native_adapter_implemented\": true,\n  \"native_adapter_tested_by_this_file\": false,\n  \"media_modified\": false,\n  \"runtime_verified\": false\n}\n",
+      "err": ""
+    },
+    {
+      "file": "analysis/map-start-index/test_native.py",
+      "code": 0,
+      "out": "PASS SRW2 emitted ABI/load-delay, original success/failure branch, 18 original payload-dispatch differential cases, ownership/identity rejection, generation/end/root invalidation; no emulator run\nPASS 8 additional unsupported-pointer/flags and post-publication rejection cases\n",
+      "err": ""
+    },
+    {
+      "file": "analysis/music-cache/test_completion_seam.py",
+      "code": 0,
+      "out": "{\n  \"status\": \"PASS\",\n  \"shared_store_preserved\": true,\n  \"all_eight_job_slots_differential\": true,\n  \"middle_direct_entry_scan\": {\n    \"0x8005a248\": [],\n    \"0x8005a24c\": [],\n    \"0x8005a250\": [\n      \"0x80059ad4\"\n    ]\n  },\n  \"native_game_execution\": false\n}\nPASS actual SDK ReadSync auxiliary pending predicate (4 cases)\n",
+      "err": ""
+    },
+    {
+      "file": "analysis/music-cache/test_component.py",
+      "code": 0,
+      "out": "{\n  \"status\": \"PASS\",\n  \"bridge_bytes\": 1520,\n  \"actual_first_and_subsequent_caller\": true,\n  \"actual_allocator_and_generation_observer\": true,\n  \"actual_original_completion_count_once\": true,\n  \"A_B_A_read_calls\": 2,\n  \"sector_padding_exact\": true,\n  \"original_low_RAM_fields_and_callee_saved_preserved\": true,\n  \"incomplete_and_stale_no_publish\": true,\n  \"unsupported_original_read\": true,\n  \"original_SDK_copy_open_close_poll_unmodified\": true,\n  \"queued_read_not_overtaken\": true,\n  \"SDK_busy_and_destination_wrap_fallback\": true,\n  \"SDK_auxiliary_busy_fallback\": true,\n  \"actual_caller_differential_sound_fields_equal\": true,\n  \"generation_overflow_disables_cache\": true,\n  \"game_execution\": false,\n  \"CD_DMA_SPU_execution\": false,\n  \"original_payload\": \"synthetic only\",\n  \"source_scope\": \"actual private caller/allocator/completion; no audio validation\"\n}\n",
+      "err": ""
+    },
+    {
+      "file": "analysis/presentation/test_english_title_plan.py",
+      "code": 0,
+      "out": "{\n  \"passed\": true,\n  \"english_boundaries\": 76,\n  \"english_jobs\": 20,\n  \"retained_total_jobs\": 33,\n  \"negative_cases\": 4,\n  \"exact_original_diff_bytes\": 2,\n  \"v1_composition_diff_bytes\": 2,\n  \"standalone_eff_sha256\": \"b69cca1f2e635a599612f87affa4891ac42569177c666510f163efcd55b5ad2a\",\n  \"v1_plus_english_eff_sha256\": \"d5d1c0275ba7b1ada551e404850ad55a968ef108ca62b2b272d72099a9da076d\",\n  \"game_runtime\": false\n}\n",
+      "err": ""
+    },
+    {
+      "file": "analysis/presentation/test_map_draw_flag.py",
+      "code": 0,
+      "out": "PASS: 18 native MAP draw flag cases; single store, other bits preserved, same return6002\n",
+      "err": ""
+    },
+    {
+      "file": "analysis/presentation/test_prologue_callback.py",
+      "code": 0,
+      "out": "{\"synthetic_cases\": 10, \"passed\": true, \"emitted_bytes\": 428, \"game_runtime\": false}\n",
+      "err": ""
+    },
+    {
+      "file": "analysis/presentation/test_prologue_equivalence.py",
+      "code": 0,
+      "out": "{\n  \"status\": \"PASS\",\n  \"ordinary_flow_cases\": 64,\n  \"native_helpers_adversarial_caller_clobber\": true,\n  \"runtime_verified\": false\n}\n",
+      "err": ""
+    },
+    {
+      "file": "analysis/presentation/test_prologue_plan.py",
+      "code": 0,
+      "out": "PASS: 8 exact redirect bytes, preserved returns/cleanup and 4 negative identity cases\ncandidate scenario SHA256 300ad1a70e4affba37d7384baebd45cc00ffd4f637c80c57d9e658f4b9021059\n",
+      "err": ""
+    },
+    {
+      "file": "analysis/presentation/test_stage_title_plan.py",
+      "code": 0,
+      "out": "PASS: 119 boundaries, 33 spawns retained, exact transforms, 4 negative identity checks\ncandidate BOOT SHA256 6dfebcfa165ee2d50824381902ee61ee1f92dc060ed1ce32e0ed96427ec761b8 MAP_EFF SHA256 3976768d83da69787d181961a8fccaca566a0a63ff99cf276eba4cbfc1b818b4\n",
+      "err": ""
+    },
+    {
+      "file": "analysis/presentation/test_title_exit.py",
+      "code": 0,
+      "out": "{\n  \"pass\": true,\n  \"native_colour_cases\": 12,\n  \"native_branch_cases\": 2,\n  \"native_fade_sequences\": [\n    {\n      \"step\": 16,\n      \"original_darken_calls\": 17,\n      \"original_brighten_calls\": 18,\n      \"later_brighten_when_pair_omitted_calls\": 1\n    },\n    {\n      \"step\": 64,\n      \"original_darken_calls\": 5,\n      \"original_brighten_calls\": 6,\n      \"later_brighten_when_pair_omitted_calls\": 1\n    }\n  ],\n  \"negative_original_cases\": 4,\n  \"scope\": {\n    \"schema\": \"srw2-title-exit-v2-proposal\",\n    \"sites\": [\n      {\n        \"owner\": \"eff\",\n        \"offset\": 6190,\n        \"bytes\": 3\n      },\n      {\n        \"owner\": \"boot\",\n        \"offset\": 5263,\n        \"bytes\": 3\n      }\n    ],\n    \"retained\": [\n      \"signal20/wait21\",\n      \"cleanup4/wait4\",\n      \"signal0/root-end\",\n      \"main wait0\",\n      \"main return08\",\n      \"map draw ON\",\n      \"later resource setup\",\n      \"entry fade46\",\n      \"later fade46 at10CC1\",\n      \"all unrelated fades\"\n    ],\n    \"removed\": \"only title-exit darken47 and immediately following brighten46\",\n    \"runtime_verified\": false\n  },\n  \"runtime_verified\": false\n}\n",
+      "err": ""
+    },
+    {
+      "file": "analysis/presentation/test_title_v2_plan.py",
+      "code": 0,
+      "out": "PASS exact8B v1 delta, both explicit overlaps, original-only gates, entire root unchanged\n",
+      "err": ""
+    },
+    {
+      "file": "analysis/result-display/test_capture_component.py",
+      "code": 0,
+      "out": "PASS 59 synthetic emitted-MIPS cases; immediate/deferred/rawfailure/fencefailure/duplicate/missing/ABI/load-delays. Unwired, no game execution.\nPASS 6 restore/non-capture/invalid-pointer passthrough cases: receipt and ABI preserved\nPASS real MIPS CRC32/full-bank mismatch, exact-root mismatch, and invalidate/cold-init generation separation\nPASS 7 loader ID/flags/ABI/displaced/stack-argument cases; counter preserved\nPASS only original 53893-byte bank accepted; six other sizes rejected\nPASS 14 wrong metadata registry/capacity/closure rejection cases; 838-byte same-epoch payload\n",
+      "err": ""
+    },
+    {
+      "file": "analysis/result-display/test_f_style.py",
+      "code": 0,
+      "out": "{'f_style_outcomes': 'PASS', 'full_644_descriptor_restore': True, 'native_renderer': 'stubbed', 'game_execution': False}\nPASS unexpected captured F-normalization fields fail closed\nPASS authenticated native packet capacity 64 covers 46 MISS rows\n",
+      "err": ""
+    },
+    {
+      "file": "analysis/result-display/test_native_display.py",
+      "code": 0,
+      "out": "{\n  \"synthetic_emitted_mips\": \"PASS\",\n  \"admission_rejections\": 58,\n  \"all_21_descriptor_chains_rejected_if_nonzero\": true,\n  \"zero_rows_restored\": true,\n  \"empty_counter_fb_cases\": 1,\n  \"ordinary_lethal_cases\": 3,\n  \"guard_dodge_cases\": 3,\n  \"full_queue_pool_metadata_globals_restored\": true,\n  \"postlude_raw_snapshot\": true,\n  \"game_execution\": false,\n  \"window_buffers_verified\": 4,\n  \"foreign_secondary_stream_rejected\": true,\n  \"code_bytes\": 10816\n}\n",
+      "err": ""
+    },
+    {
+      "file": "analysis/result-display/test_script_snapshot.py",
+      "code": 0,
+      "out": "PASS private roots/fullCRC, reused source independence, exact private base, epoch/auth/publication rejection and snapshot corruption; synthetic only\n",
+      "err": ""
+    },
+    {
+      "file": "analysis/result-display/test_unpack_guard.py",
+      "code": 0,
+      "out": "PASS 3 prepare rejection + 8 prelease/active owner, ID, table, flag drift cases; no gameplay flag writes\nPASS 6 variable-ID bit addressing cases including 16-bit wrap; native writes remain pre-set\n",
+      "err": ""
+    },
+    {
+      "file": "implementation/loader/test_crc.py",
+      "code": 0,
+      "out": "{\n  \"status\": \"PASS\",\n  \"cases\": [\n    {\n      \"bytes\": 0,\n      \"crc32\": 0,\n      \"steps\": 9\n    },\n    {\n      \"bytes\": 1,\n      \"crc32\": 1594548856,\n      \"steps\": 30\n    },\n    {\n      \"bytes\": 2,\n      \"crc32\": 3488281867,\n      \"steps\": 51\n    },\n    {\n      \"bytes\": 15,\n      \"crc32\": 1667249099,\n      \"steps\": 324\n    },\n    {\n      \"bytes\": 16,\n      \"crc32\": 2047234283,\n      \"steps\": 345\n    },\n    {\n      \"bytes\": 256,\n      \"crc32\": 2047204062,\n      \"steps\": 5385\n    },\n    {\n      \"bytes\": 257,\n      \"crc32\": 1041963121,\n      \"steps\": 5406\n    },\n    {\n      \"bytes\": 2048,\n      \"crc32\": 3477959764,\n      \"steps\": 43017\n    }\n  ],\n  \"hardware_verified\": false\n}\n",
+      "err": ""
+    },
+    {
+      "file": "implementation/loader/test_loader.py",
+      "code": 0,
+      "out": "{\n  \"aux_length\": 65536,\n  \"schema\": \"resident-chunk-loader-focused-v1\",\n  \"status\": \"PASS\",\n  \"cases\": [\n    {\n      \"fault\": \"none\",\n      \"target_entered\": true,\n      \"patch_stores\": 2,\n      \"flushes\": 2,\n      \"probe_words_restored\": true,\n      \"aux_opened\": true\n    },\n    {\n      \"fault\": \"missing_aux\",\n      \"target_entered\": true,\n      \"patch_stores\": 0,\n      \"flushes\": 1,\n      \"probe_words_restored\": true,\n      \"aux_opened\": true\n    },\n    {\n      \"fault\": \"short_aux\",\n      \"target_entered\": true,\n      \"patch_stores\": 0,\n      \"flushes\": 1,\n      \"probe_words_restored\": true,\n      \"aux_opened\": true\n    },\n    {\n      \"fault\": \"corrupt_aux\",\n      \"target_entered\": true,\n      \"patch_stores\": 0,\n      \"flushes\": 1,\n      \"probe_words_restored\": true,\n      \"aux_opened\": true\n    },\n    {\n      \"fault\": \"short_body\",\n      \"target_entered\": false,\n      \"patch_stores\": 0,\n      \"flushes\": 0,\n      \"probe_words_restored\": true,\n      \"aux_opened\": false\n    },\n    {\n      \"fault\": \"bad_header\",\n      \"target_entered\": false,\n      \"patch_stores\": 0,\n      \"flushes\": 0,\n      \"probe_words_restored\": true,\n      \"aux_opened\": false\n    },\n    {\n      \"fault\": \"last_preimage\",\n      \"target_entered\": true,\n      \"patch_stores\": 0,\n      \"flushes\": 1,\n      \"probe_words_restored\": true,\n      \"aux_opened\": true\n    },\n    {\n      \"fault\": \"two_mib\",\n      \"target_entered\": true,\n      \"patch_stores\": 0,\n      \"flushes\": 1,\n      \"probe_words_restored\": true,\n      \"aux_opened\": false\n    },\n    {\n      \"fault\": \"copy_corruption\",\n      \"target_entered\": true,\n      \"patch_stores\": 0,\n      \"flushes\": 1,\n      \"probe_words_restored\": true,\n      \"aux_opened\": true\n    },\n    {\n      \"fault\": \"second_corrupt\",\n      \"target_entered\": true,\n      \"patch_stores\": 0,\n      \"flushes\": 1,\n      \"probe_words_restored\": true,\n      \"aux_opened\": true\n    },\n    {\n      \"fault\": \"first_short\",\n      \"target_entered\": true,\n      \"patch_stores\": 0,\n      \"flushes\": 1,\n      \"probe_words_restored\": true,\n      \"aux_opened\": true\n    }\n  ],\n  \"runtime_validated\": false,\n  \"crc_stubbed\": true,\n  \"bios_high_ram_reads\": 0,\n  \"size_boundaries\": [\n    {\n      \"aux_length\": 32768,\n      \"schema\": \"resident-chunk-loader-focused-v1\",\n      \"status\": \"PASS\",\n      \"cases\": [\n        {\n          \"fault\": \"none\",\n          \"target_entered\": true,\n          \"patch_stores\": 2,\n          \"flushes\": 2,\n          \"probe_words_restored\": true,\n          \"aux_opened\": true\n        }\n      ],\n      \"runtime_validated\": false,\n      \"crc_stubbed\": true,\n      \"bios_high_ram_reads\": 0\n    },\n    {\n      \"aux_length\": 32772,\n      \"schema\": \"resident-chunk-loader-focused-v1\",\n      \"status\": \"PASS\",\n      \"cases\": [\n        {\n          \"fault\": \"none\",\n          \"target_entered\": true,\n          \"patch_stores\": 2,\n          \"flushes\": 2,\n          \"probe_words_restored\": true,\n          \"aux_opened\": true\n        }\n      ],\n      \"runtime_validated\": false,\n      \"crc_stubbed\": true,\n      \"bios_high_ram_reads\": 0\n    }\n  ]\n}\n",
+      "err": ""
+    },
+    {
+      "file": "implementation/media/test_media.py",
+      "code": 0,
+      "out": "",
+      "err": "........\n----------------------------------------------------------------------\nRan 8 tests in 0.007s\n\nOK\n"
+    },
+    {
+      "file": "implementation/test_runtime_init.py",
+      "code": 0,
+      "out": "{'private_cold_init_bytes': 164, 'music_init_once': True, 'guards_preserved': True, 'game_execution': False}\n",
+      "err": ""
+    },
+    {
+      "file": "tools/test_hook_targets.py",
+      "code": 0,
+      "out": "",
+      "err": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.000s\n\nOK\n"
+    }
+  ]
+}

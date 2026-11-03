@@ -4,16 +4,36 @@ SRW2 bindings are independently authenticated; no original assets or media write
 No window-template hook is emitted without independent SRW2 binding proof.
 """
 from pathlib import Path
-import importlib.util
+import importlib.util, struct
 _dp=Path(__file__).resolve().parents[1]/'battle-skip/diagnostics.py'
 _ds=importlib.util.spec_from_file_location('ex_display_diagnostics',_dp);_dm=importlib.util.module_from_spec(_ds);_ds.loader.exec_module(_dm)
 P=Path(__file__).resolve().parents[1]/'music-cache/assembler.py'
 s=importlib.util.spec_from_file_location('ex_display_assembler',P);m=importlib.util.module_from_spec(s);s.loader.exec_module(m)
-STATE_BYTES=5120
+STATE_BYTES=5376
+EXTRA_DESC=4900; DESC_BYTES=644
+MISS_SCRIPT=bytes((0xfb,0,1,0xbf,3,0xc0,0xb5,0xc3,45,0xf5,0x80,0xff))
+
+def miss_descriptors():
+ """Authored F 3x5 MISS runs, native atlas white/black; no game pixel payload."""
+ rows=((5,7,7,5,5),(7,2,2,2,7),(7,4,7,1,7),(7,4,7,1,7))
+ out=bytearray()
+ for foreground in range(2):
+  for c,letter in enumerate(rows):
+   for y,bits in enumerate(letter):
+    x=0
+    while x<3:
+     if not bits&(4>>x):x+=1;continue
+     w=1
+     while x+w<3 and bits&(4>>(x+w)):w+=1
+     out.extend(struct.pack("<HH4BhhH",5,13,99,230 if foreground else 231,w,1,7-c*4-x-(1-foreground),10-y-(1-foreground),1));x+=w
+ out[-2:]=b"\0\0"
+ assert len(out)==DESC_BYTES
+ return bytes(out)
+
 ZERO_META=4816  # 56-byte backup of original descriptor bank3 rows1..4
 CODE_BASE=0x80202000;STATE_BASE=0x80217000;PAYLOAD_BASE=0x80219100
 CAPTURE=0x80219000;SOURCE_BASE_OFFSET=36;BANK_BASE_OFFSET=44;RENDER_EPOCH_OFFSET=48;RENDER_BASE=0x80250000;HEADER=4224;QUEUE=4304
-# Request: two 12-byte Side {actor:u16,damage:u16,hp:u16,pad:u16,raw:u32};
+# Request: two 12-byte Side {actor:u16,damage:u16,hp:u16,miss:u16,raw:u32};
 # display mask +24, recovery mask +28, receipt pointer +32, receipt generation +36,
 # pointer to private original descriptor238+palette544+zero-descriptor56 payload +40.
 REQUEST_BYTES=44
@@ -86,7 +106,7 @@ def emit(code_base=CODE_BASE,state_base=STATE_BASE,payload_base=PAYLOAD_BASE,*,b
  readabs('t1',0x801525c2,2);constcheck('t1',64,'fault')
  call('scan');# v0 live; v1 observed gauge/number/zero mask
  a.mov('s3','v0');ld('t1',SEEN,'s0');a.rr(37,'t1','t1','v1','or');st('t1',SEEN,'s0')
- for phase,label in [(1,'gauge'),(2,'number_start'),(3,'number'),(4,'retire'),(5,'zero'),(6,'zero_retire')]:a.li('t1',phase);eq('s2','t1',label)
+ for phase,label in [(1,'gauge'),(2,'number_start'),(3,'number'),(4,'retire'),(5,'miss')]:a.li('t1',phase);eq('s2','t1',label)
  jump('fault')
  a.label('start')
  ld('t1',0,'s5');constcheck('t1',2,'fault')
@@ -103,6 +123,7 @@ def emit(code_base=CODE_BASE,state_base=STATE_BASE,payload_base=PAYLOAD_BASE,*,b
  copy(state_base+POOL,0x8018661c,2560)
  copy(state_base+QUEUE,0x801527c8,512)
  copy(state_base+ZERO_META,0x8018e42a,56)
+ copy(state_base+EXTRA_DESC,0x8018ee02+238,DESC_BYTES-238)
  copy(state_base+META,0x8018ee02,238);copy(state_base+META+238,0x8018d4dc,544);copy(state_base+META+782,0x8019e000,544)
  a.li('a0',0);call('lease_globals');off=sum(n for _,n in LEASED)
  readabs('t1',0x801527c4);mask('t1',7);st('t1',GLOBALS+off,'s0')
@@ -124,14 +145,19 @@ def emit(code_base=CODE_BASE,state_base=STATE_BASE,payload_base=PAYLOAD_BASE,*,b
  ld('t1',2,'s5',2);ld('t2',RECOVERY,'s0');a.emit(m.R['s4']<<21|m.R['t2']<<16|m.R['t2']<<11|6,'srlv t2,t2,s4');mask('t2',1);ne('t2','zero','entry_positive');a.rr(35,'t1','zero','t1','subu');a.label('entry_positive');writeabs('t1',0x80155cd8);ld('t1',0,'s5',2);writeabs('t1',0x80155cdc,2);setabs(0x80155cde,0x37,2)
  for addr,val,w in [(0x8013b21c,1,1),(0x8013b2a0,0x110230d2,4),(0x8013b240,0x38,1),(0x8013b2d8,0x10d830d7,4)]:setabs(addr,val,w)
  readabs('t1',0x801527c4);a.li('t2',0xfffffff8);a.rr(36,'t1','t1','t2','and');writeabs('t1',0x801527c4)
- ld('t1',2,'s5',2);eq('t1','zero','begin_zero');a.li('t1',1);st('t1',PHASE,'s0');bankaddr('a0',0x15b1);call('enqueue');eq('v0','zero','fault');jump('wait')
- a.label('begin_zero');a.li('t1',5);st('t1',PHASE,'s0');bankaddr('a0',0x16bf);call('enqueue');eq('v0','zero','fault') # No unproven SRW3-specific zero-damage sound allocation
+ # Restore captured numeric descriptors for each side after any MISS chain.
+ ld('a1',REQUEST+40,'s0');a.li('a0',0x8018ee02);a.li('a2',238);call('copy')
+ call('normalize_f_metadata')
+ ld('t1',6,'s5',2);ne('t1','zero','begin_miss')
+ ld('t1',2,'s5',2);eq('t1','zero','number_start');a.li('t1',1);st('t1',PHASE,'s0');bankaddr('a0',0x15b1);call('enqueue');eq('v0','zero','fault');jump('wait')
+ a.label('begin_miss');a.li('a0',0x8018ee02);a.addr('a1','miss_descriptors');a.li('a2',DESC_BYTES);call('copy')
+ a.li('t1',5);st('t1',PHASE,'s0');a.addr('a0','miss_script');call('enqueue');eq('v0','zero','fault')
  jump('wait')
  a.label('gauge');ld('t1',SEEN,'s0');mask('t1',2);eq('t1','zero','wait');readabs('t1',0x801527c4);mask('t1',2);eq('t1','zero','wait');a.li('a0',0x31);a.li('a1',0);call(0x8005f664);constcheck('v0',0x8018d6dc,'fault');a.mov('a1','v0');a.li('a0',0x1100);a.li('a2',0x10);call(0x8005f1a0);a.li('t1',2);st('t1',PHASE,'s0');jump('wait')
  a.label('number_start');bankaddr('a0',0x133a);call('enqueue');eq('v0','zero','fault');a.li('t1',3);st('t1',PHASE,'s0');jump('wait')
- a.label('number');ld('t1',SEEN,'s0');mask('t1',1);eq('t1','zero','wait');readabs('t1',0x801527c4);mask('t1',1);eq('t1','zero','wait');a.li('a0',0x30);a.li('a1',0xe2);call(0x8005f664);constcheck('v0',0x8018d6a0,'fault');a.mov('a1','v0');a.li('a0',0x1102);a.li('a2',1);call(0x8005f1a0);a.li('t1',4);st('t1',PHASE,'s0');st('zero',DELAY,'s0');jump('wait')
- a.label('zero');ld('t1',SEEN,'s0');mask('t1',4);eq('t1','zero','wait');readabs('t1',0x801527c4);mask('t1',1);eq('t1','zero','wait');a.li('t1',6);st('t1',PHASE,'s0');st('zero',DELAY,'s0');jump('wait')
- a.label('retire');a.li('t2',10);jump('retire_common');a.label('zero_retire');a.li('t2',1)
+ a.label('miss');ld('t1',SEEN,'s0');mask('t1',4);eq('t1','zero','wait');jump('number_complete')
+ a.label('number');ld('t1',SEEN,'s0');mask('t1',1);eq('t1','zero','wait');a.label('number_complete');readabs('t1',0x801527c4);mask('t1',1);eq('t1','zero','wait');a.li('a0',0x30);a.li('a1',0xe2);call(0x8005f664);constcheck('v0',0x8018d6a0,'fault');a.mov('a1','v0');a.li('a0',0x1102);a.li('a2',1);call(0x8005f1a0);a.li('t1',4);st('t1',PHASE,'s0');st('zero',DELAY,'s0');jump('wait')
+ a.label('retire');a.li('t2',10)
  a.label('retire_common');ld('t1',DELAY,'s0');a.add('t1','t1',1);st('t1',DELAY,'s0');a.rr(43,'t3','t1','t2','sltu');ne('t3','zero','wait');ne('s3','zero','wait');readabs('t1',0x801529c8,1);ne('t1','zero','wait')
  ld('t1',SIDE,'s0');ne('t1','zero','restore');ld('t1',MASK,'s0');mask('t1',2);eq('t1','zero','restore');a.li('t1',1);st('t1',SIDE,'s0');jump('setup')
  a.label('restore');copy(0x8018661c,state_base+POOL,2560)
@@ -140,6 +166,7 @@ def emit(code_base=CODE_BASE,state_base=STATE_BASE,payload_base=PAYLOAD_BASE,*,b
  readabs('t1',0x801527c4);a.li('t2',0xfffffff8);a.rr(36,'t1','t1','t2','and');ld('t2',GLOBALS+off,'s0');a.rr(37,'t1','t1','t2','or');writeabs('t1',0x801527c4)
  setabs(0x8015afac,0);readabs('t1',0x801525c0,2);a.li('t2',0xfffe);a.rr(36,'t1','t1','t2','and');writeabs('t1',0x801525c0,2)
  copy(0x8018e42a,state_base+ZERO_META,56)
+ copy(0x8018ee02+238,state_base+EXTRA_DESC,DESC_BYTES-238)
  copy(0x8018ee02,state_base+META,238);copy(0x8018d4dc,state_base+META+238,544);copy(0x8019e000,state_base+META+782,544)
  a.li('t1',15);st('t1',28,'s0');a.li('t1',7);st('t1',PHASE,'s0');jump('wait') # one frame for original CLUT restoration
  a.label('miss_only');a.li('t1',7);st('t1',PHASE,'s0');ld('t0',REQUEST+32,'s0');a.li('t1',4);st('t1',0,'t0');a.li('v0',1);jump('return')
@@ -169,14 +196,14 @@ def emit(code_base=CODE_BASE,state_base=STATE_BASE,payload_base=PAYLOAD_BASE,*,b
  a.li('t6',0)
  for reg in ['t4','t5']:
   eq(reg,'zero',f'{reg}_complete')
-  for idx,(lo,hi,bit) in enumerate([(0x133a,0x13f0,1),(0x15b1,0x1653,2),(0x16bf,0x16d1,4)]):
-   nxt=f'scan_{reg}_{idx}';bankaddr('t7',lo);a.rr(43,'t8',reg,'t7','sltu');ne('t8','zero',nxt);bankaddr('t7',hi);a.rr(43,'t8',reg,'t7','sltu');eq('t8','zero',nxt);a.li('t6',1);a.i(13,'v1','v1',bit,'ori');jump(f'{reg}_complete');a.label(nxt)
+  for idx,(lo,hi,bit) in enumerate([(0x133a,0x13f0,1),(0x15b1,0x1653,2),('miss_script','miss_script_end',4)]):
+   nxt=f'scan_{reg}_{idx}';(a.addr if isinstance(lo,str) else bankaddr)('t7',lo);a.rr(43,'t8',reg,'t7','sltu');ne('t8','zero',nxt);(a.addr if isinstance(hi,str) else bankaddr)('t7',hi);a.rr(43,'t8',reg,'t7','sltu');eq('t8','zero',nxt);a.li('t6',1);a.i(13,'v1','v1',bit,'ori');jump(f'{reg}_complete');a.label(nxt)
   jump('scan_bad');a.label(f'{reg}_complete')
  eq('t6','zero','scan_bad')
  a.label('scan_next');a.add('t0','t0',40);a.add('t3','t3',-1);ne('t3','zero','scan_row')
  a.li('t0',0x801527c8);a.li('t3',32);a.li('t2',255);a.label('scan_queue');ld('t1',1,'t0',1);eq('t1','t2','scan_queue_next');a.li('v0',1);ld('t4',4,'t0');a.li('t6',0)
- for idx,(lo,hi) in enumerate([(0x133a,0x13f0),(0x15b1,0x1653),(0x16bf,0x16d1)]):
-  nxt=f'queue_range_{idx}';bankaddr('t7',lo);a.rr(43,'t8','t4','t7','sltu');ne('t8','zero',nxt);bankaddr('t7',hi);a.rr(43,'t8','t4','t7','sltu');eq('t8','zero',nxt);a.li('t6',1);a.label(nxt)
+ for idx,(lo,hi) in enumerate([(0x133a,0x13f0),(0x15b1,0x1653),('miss_script','miss_script_end')]):
+  nxt=f'queue_range_{idx}';(a.addr if isinstance(lo,str) else bankaddr)('t7',lo);a.rr(43,'t8','t4','t7','sltu');ne('t8','zero',nxt);(a.addr if isinstance(hi,str) else bankaddr)('t7',hi);a.rr(43,'t8','t4','t7','sltu');eq('t8','zero',nxt);a.li('t6',1);a.label(nxt)
  eq('t6','zero','scan_bad');a.label('scan_queue_next');a.add('t0','t0',16);a.add('t3','t3',-1);ne('t3','zero','scan_queue');a.jr('ra');a.nop()
  a.label('scan_bad');# tail exit via controller frame; do not overwrite foreign state
  jump('fault')
@@ -187,6 +214,8 @@ def emit(code_base=CODE_BASE,state_base=STATE_BASE,payload_base=PAYLOAD_BASE,*,b
  diag(0xB3);readabs('t1',0x801525c0,2);mask('t1',1);ne('t1','zero','preflight_no')
  readabs('t1',0x801525d0);constcheck('t1',0x8018661c,'preflight_no')
  readabs('t1',0x801525c2,2);constcheck('t1',64,'preflight_no')
+ # Native draw pass uses registry+4 as packet capacity; MISS owns 46 runs.
+ readabs('t1',0x801525c4,2);constcheck('t1',64,'preflight_no')
  readabs('t1',0x801529c8,1);ne('t1','zero','preflight_no')
  diag(0xB5);readabs('t1',0x80154a70);mask('t1',0x34);ne('t1','zero','preflight_no')
  diag(0xB6);readabs('t1',0x80155f28);mask('t1',0x200);eq('t1','zero','preflight_no')
@@ -235,6 +264,9 @@ def emit(code_base=CODE_BASE,state_base=STATE_BASE,payload_base=PAYLOAD_BASE,*,b
  for name,offset,count in [('number',0,17),('zero',782,4)]:
   a.li('t0',payload_base+offset+12);a.li('t2',count);a.label('capture_chain_'+name)
   ld('t1',0,'t0',2);ne('t1','zero','capture_no');a.add('t0','t0',14);a.add('t2','t2',-1);ne('t2','zero','capture_chain_'+name)
+ # F normalization only admits the independently decoded original SRW2 fields.
+ for off in range(2,157,14):readabs('t1',payload_base+off,2);constcheck('t1',16,'capture_no')
+ for off in (658,690,722):readabs('t1',payload_base+off,2);constcheck('t1',0xffbd,'capture_no')
  a.li('v0',1);a.jr('ra');a.nop()
  a.label('capture_no');a.li('v0',0);a.jr('ra');a.nop()
  # prepare(a0 control96,a1 receipt256): header belongs to lifecycle wrapper.
@@ -286,7 +318,11 @@ def emit(code_base=CODE_BASE,state_base=STATE_BASE,payload_base=PAYLOAD_BASE,*,b
   for flag in (0,1):a.li('t4',flag);eq('t1','t4',f'miss{side}')
   for flag in (2,3,6,7):a.li('t4',flag);eq('t1','t4',f'hit{side}')
   for flag in (10,11,14,15):a.li('t4',flag);eq('t1','t4',f'lethal{side}')
-  jump('prepare_no');a.label(f'miss{side}');ne('t2','zero','prepare_no');jump(f'class_done{side}')
+  jump('prepare_no');a.label(f'miss{side}');ne('t2','zero','prepare_no')
+  if side==1:
+   ne('s2','zero','class_done1')
+   ld('t4',4189,'s0',1);a.i(11,'t4','t4',251,'sltiu');eq('t4','zero','class_done1')
+  a.li('t4',1);st('t4',REQUEST+side*12+6,'s0',2);a.i(13,'s4','s4',1<<side,'ori');jump(f'class_done{side}')
   a.label(f'hit{side}')
   if side==1:
    eq('s2','zero','counter_live');a.rr(43,'t4','t3','t2','sltu');ne('t4','zero','prepare_no');jump('class_done1');a.label('counter_live')
@@ -324,6 +360,16 @@ def emit(code_base=CODE_BASE,state_base=STATE_BASE,payload_base=PAYLOAD_BASE,*,b
  a.label('window_return')
  for i,r in enumerate(regs):ld(r,4*i,'sp')
  a.add('sp','sp',64);a.mov('s3','zero');a.shift(0,'v0','fp',2,'sll');a.jr('ra');a.nop()
+ a.label('normalize_f_metadata')
+ for off in range(2,157,14):setabs(0x8018ee02+off,13,2)
+ for off in (420,452,484):setabs(0x8018d4dc+off,0xffff,2)
+ for off in (420,452,484):setabs(0x8019e000+off,0xffff,2)
+ a.jr('ra');a.nop()
+ a.label('miss_script')
+ for off in range(0,len(MISS_SCRIPT),4):a.emit(int.from_bytes(MISS_SCRIPT[off:off+4],'little'),'.word authored MISS script')
+ a.label('miss_script_end');a.label('miss_descriptors')
+ desc=miss_descriptors()
+ for off in range(0,len(desc),4):a.emit(int.from_bytes(desc[off:off+4],'little'),'.word authored MISS descriptors')
  a.label('global_spans')
  for addr,n in LEASED:a.emit(addr,'.word global address');a.emit(n,'.word global size')
  code=a.finish()
@@ -332,9 +378,10 @@ def emit(code_base=CODE_BASE,state_base=STATE_BASE,payload_base=PAYLOAD_BASE,*,b
   if not (0x80200000<=start<start+size<=0x80800000):raise ValueError('8MiB expansion owner range')
   for old_start,old_size in spans[:i]:
    if start<old_start+old_size and old_start<start+size:raise ValueError('code/state/payload overlap')
- if code_base != CODE_BASE or len(code)>10240 or state_base != STATE_BASE:raise ValueError('Reserved SRW2 code/state bounds')
+ if code_base != CODE_BASE or len(code)>12288 or state_base != STATE_BASE:raise ValueError('Reserved SRW2 code/state bounds')
  return {'code':code,'rows':a.rows,'entries':a.labels,'state_bytes':STATE_BYTES,'request_bytes':REQUEST_BYTES,
          'window_hook':{'site':0x80070e80,'before':(0x00009821,0x001e1080),'resume':0x80070e88,'entry':a.labels['window_template']},'validators':{'bank_valid':bank_valid,'roots_valid':roots_valid},'normal_lethal_supported':True,'zero_damage_extra_sound':False,'native_execution':False,'unresolved':['native renderer and original descendant runtime unverified','special/recovery/alternative recipients fail closed']}
 if __name__=='__main__':
  raise SystemExit('Use emit(bank_valid=..., roots_valid=...) with reviewed capture entries; no default validator bypass')
+
 

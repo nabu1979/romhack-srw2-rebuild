@@ -21,7 +21,7 @@ class CPU(m.Machine):
 def fresh(flags=3,damage=12,bank=0x801c0000):
  c=CPU(m.words(x['code'],BASE),BASE,[0]*32);c.memory=defaultdict(int)
  for addr,w in c.code.items():c.put(addr,w)
- values={0x8013af9c:0x8019a068,0x80121c7c:0x1ff,0x8015566f:0x80,0x801525d0:0x8018661c,0x801525c2:64,0x80155f28:0x200,0x8013afac:0x80100000,0x801525dc:0x8018e41c,0x801525e0:0x8018d41c,0x801526a0:96,0x8013af94:0x8019c000,0x8013af98:0x8019a218,0x8013afa4:0x8019ac28}
+ values={0x8013af9c:0x8019a068,0x80121c7c:0x1ff,0x8015566f:0x80,0x801525d0:0x8018661c,0x801525c2:64,0x801525c4:64,0x80155f28:0x200,0x8013afac:0x80100000,0x801525dc:0x8018e41c,0x801525e0:0x8018d41c,0x801526a0:96,0x8013af94:0x8019c000,0x8013af98:0x8019a218,0x8013afa4:0x8019ac28}
  for addr,v in values.items():c.put(addr,v)
  for off,v in [(160,199),(56,199),(6,512),(288,272),(58,976),(8,2048)]:c.put(0x801525c0+off,v,2)
  c.put(0x8013b31c,1,1);c.put(0x8013b31d,1,1)
@@ -36,6 +36,8 @@ def fresh(flags=3,damage=12,bank=0x801c0000):
  for i in range(838):c.put(PAYLOAD+i,i&255,1)
  for offset,count in [(0,17),(782,4)]:
   for i in range(count):c.put(PAYLOAD+offset+14*i+12,0,2)
+ for off in range(2,157,14):c.put(PAYLOAD+off,16,2)
+ for off in (658,690,722):c.put(PAYLOAD+off,0xffbd,2)
  c.put(0x8015261a,0xffff,2);c.put(0x8015265a,0,2)
  c.put(CONTROL,3);c.put(CONTROL+4,2);c.put(CONTROL+72,7);c.put(CONTROL+84,1);c.put(CONTROL+92,1)
  c.put(RECEIPT,1);c.put(RECEIPT+4,7);c.put(RECEIPT+8,2)
@@ -73,7 +75,7 @@ def suite():
  for bank in (0x801a0000,0x801c0000,0x801d0000):
   c=fresh(bank=bank);start(c);assert run(c,'step')==0
   assert any(c.get(0x801527c8+16*i+4)==n.RENDER_BASE+0x15b1 for i in range(32))
- c=fresh(0,0);c.put(CONTROL+8+15*4,0xdeadbeef);start(c);assert run(c,'step')==1 and c.get(RECEIPT)==4
+ c=fresh(0,0);c.put(CONTROL+8+15*4,0xdeadbeef);start(c);assert run(c,'step')==0 and c.get(STATE)==5 and c.get(RECEIPT)==3
  for addr,value,width in [(0x8013af98,0x8019a228,4),(0x8013afa4,0x8019ac48,4),(0x8019a218+8,1,1),(0x8019a218+4,4,4),(0x8013b380,10,2),(0x8013b384,13,2),(n.CAPTURE+8,0,4),(0x801526e0,271,2)]:
   c=fresh();c.put(addr,value,width);before=dict(c.memory);assert run(c,'prepare')==0,(hex(addr),value)
   assert all(v==c.memory[k]for k,v in before.items()if 0x80000000<=k<0x80200000 and not 0x801fef00<=k<0x801ff000)
@@ -85,13 +87,14 @@ def suite():
   for i in range(count):
    c=fresh();c.put(PAYLOAD+offset+14*i+12,1,2);assert run(c,'prepare')==0
  # The extra zero rows are installed only during an owned lease, restored exactly.
- c=fresh(3,0)
+ c=fresh(3,0);c.put(0x8013b31d,251,1);c.put(CONTROL+84,251)
  for i in range(56):c.put(0x8018e42a+i,(i*11+17)&255,1)
  original_zero=bytesat(c,0x8018e42a,56);registry=bytesat(c,0x801525c0,0x208)
- start(c);assert run(c,'step')==0 and c.get(STATE)==5
+ start(c);assert run(c,'step')==0 and c.get(STATE)==3
  assert bytesat(c,0x8018e42a,56)==bytesat(c,PAYLOAD+782,56)
- clearq(c);c.put(STATE+n.SEEN,4);c.put(0x801527c4,1);assert run(c,'step')==0 and c.get(STATE)==6
- assert run(c,'step')==0 and c.get(STATE)==7
+ clearq(c);c.put(STATE+n.SEEN,1);c.put(0x801527c4,1);assert run(c,'step')==0 and c.get(STATE)==4
+ for _ in range(10):assert run(c,'step')==0
+ assert c.get(STATE)==7
  assert bytesat(c,0x8018e42a,56)==original_zero
  # Only original status low3 bits are leased; full registry is restored here.
  assert bytesat(c,0x801525c0,0x208)==registry
@@ -120,8 +123,8 @@ def suite():
  c=fresh();start(c);c.put(0x8013b382,13,2);assert run(c,'step')==2 and c.get(RECEIPT)==2
  c=fresh();start(c);c.put(n.CAPTURE+8,0);assert run(c,'step')==2 and c.get(RECEIPT)==2
  c=fresh();start(c);c.put(0x8015afac,123);assert run(c,'step')==2 and c.get(RECEIPT)==2
- c=fresh();start(c)
- spans=[(0x8018661c,2560),(0x801527c8,512),(0x8018e42a,56),(0x8018ee02,238),(0x8018d4dc,544),(0x8019e000,544),*n.LEASED]
+ c=fresh();c.put(0x8013b31d,251,1);c.put(CONTROL+84,251);start(c)
+ spans=[(0x8018661c,2560),(0x801527c8,512),(0x8018e42a,56),(0x8018ee02,n.DESC_BYTES),(0x8018d4dc,544),(0x8019e000,544),*n.LEASED]
  before=[bytesat(c,a,z)for a,z in spans]
  # A postlude-only resource byte must be captured at lease, not calc time.
  c.put(0x8019ac28+7,91,1)
@@ -147,7 +150,7 @@ def suite():
   c=fresh();c.put(n.CAPTURE+off,value);assert run(c,'prepare')==0
   c=fresh();start(c);c.put(n.CAPTURE+off,value);assert run(c,'step')==2
   c=fresh();start(c);assert run(c,'step')==0;c.put(n.CAPTURE+off,value);assert run(c,'step')==3
- for relative in (0x133a,0x136f,0x15b1,0x15d2,0x1627,0x1632,0x163d,0x1648,0x16bf):
+ for relative in (0x133a,0x136f,0x15b1,0x15d2,0x1627,0x1632,0x163d,0x1648):
   c=fresh();start(c);assert run(c,'step')==0;clearq(c)
   c.put(0x8018661c,1);c.put(0x8018661c+16,n.RENDER_BASE+relative);c.put(0x8018661c+20,0)
   assert run(c,'step')==0 and c.get(RECEIPT)==3
@@ -180,4 +183,5 @@ def suite():
  assert c.get(STATE+28)==0 and not c.load_hazards
  return {'synthetic_emitted_mips' :'PASS','admission_rejections':58,'all_21_descriptor_chains_rejected_if_nonzero':True,'zero_rows_restored':True,'empty_counter_fb_cases':1,'ordinary_lethal_cases':3,'guard_dodge_cases':3,'full_queue_pool_metadata_globals_restored':True,'postlude_raw_snapshot':True,'game_execution':False,'window_buffers_verified':4,'foreign_secondary_stream_rejected':True,'code_bytes':len(x['code'])}
 if __name__=='__main__':print(json.dumps(suite(),indent=2))
+
 

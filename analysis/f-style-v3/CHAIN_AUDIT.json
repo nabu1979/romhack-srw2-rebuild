@@ -1,0 +1,16 @@
+{
+  "schema": "srw2-miss-descriptor-chain-v1",
+  "boot_sha256": "da592e34cdfb8e254f2cb5f89aef9063a194cbeab6395c29278ffa21dae84928",
+  "instruction_gates": 38,
+  "native_map_packet_capacity": 64,
+  "miss_rows": 46,
+  "descriptor_start": 181,
+  "descriptor_end_exclusive": 227,
+  "backing_capacity": 512,
+  "chain": "index += successor at descriptor+12; pointer = base + 14*index; successor zero terminates; remaining packet budget decremented each row",
+  "registered_count_not_checked_in_chain": true,
+  "preflight_requirement": "header801525C4 u16 equals64; empty task/queue; descriptor backing capacity512; full644B lease restored",
+  "bounds_scan": "C328..C408 walks successor, no registered-count comparison; authored final row successor0 required",
+  "render_loop": "C638..D298 uses successor and remaining packet budget; registered count does not clip rows181..226",
+  "runtime_verified": false
+}

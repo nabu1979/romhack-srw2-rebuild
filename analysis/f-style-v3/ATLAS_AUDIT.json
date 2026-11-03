@@ -1,0 +1,575 @@
+{
+  "schema": "srw2-f-atlas-audit-v1",
+  "effect_sha256": "d67c30b389dbc973228695671b8bcd1cdbd17c12327a9866458bfa75236affeb",
+  "resource_sha256": "1cb636bad6dca3335cd9538719ab685c0b3a51823f33359b82f97e358a8c9551",
+  "entry": 179,
+  "descriptor_count": 199,
+  "metadata_sha256": "35108aea52ca9ae99c2370d015049d341ebd58cd51b4329d6feca28071b01296",
+  "normalized_metadata_sha256": "97cf3ed6c712958f6ec3ed1126f54d04b218e93f7cbd5b5baa8b285b8893ab7b",
+  "normalization_offsets": [
+    2,
+    16,
+    30,
+    44,
+    58,
+    72,
+    86,
+    100,
+    114,
+    128,
+    142,
+    156,
+    658,
+    690,
+    722
+  ],
+  "miss_atlas_runs": [
+    [
+      2,
+      2,
+      2
+    ],
+    [
+      1,
+      1,
+      1
+    ]
+  ],
+  "sprites": [
+    {
+      "index": 181,
+      "width": 8,
+      "height": 8,
+      "anchor": [
+        4,
+        4
+      ],
+      "palette": 16,
+      "uv": [
+        80,
+        224
+      ],
+      "pixels_sha256": "b216284f8c6855a4718ae5df251bd145f65f24d7cdc84b7fa8da40ff2efde2db"
+    },
+    {
+      "index": 182,
+      "width": 8,
+      "height": 8,
+      "anchor": [
+        4,
+        4
+      ],
+      "palette": 16,
+      "uv": [
+        88,
+        224
+      ],
+      "pixels_sha256": "2a6948807cca20030a1a79810dfb877c7c5ee1a649261da4b22b64d8033c1e1a"
+    },
+    {
+      "index": 183,
+      "width": 8,
+      "height": 8,
+      "anchor": [
+        4,
+        4
+      ],
+      "palette": 16,
+      "uv": [
+        120,
+        232
+      ],
+      "pixels_sha256": "222cbe2be3b4bafc9a7d7b254319a86f84bd69447b1569edd43eec07b91cfbd7"
+    },
+    {
+      "index": 184,
+      "width": 8,
+      "height": 8,
+      "anchor": [
+        4,
+        4
+      ],
+      "palette": 16,
+      "uv": [
+        96,
+        224
+      ],
+      "pixels_sha256": "627566e216b5dbbb8476ae5eb31be88d2208869374b0e8c3a7e27e0e981cd293"
+    },
+    {
+      "index": 185,
+      "width": 8,
+      "height": 8,
+      "anchor": [
+        4,
+        4
+      ],
+      "palette": 16,
+      "uv": [
+        104,
+        224
+      ],
+      "pixels_sha256": "e34ed6a0b4842697e37c03ac14d89be234db81dba6ee91f3896f11ce51c670d9"
+    },
+    {
+      "index": 186,
+      "width": 8,
+      "height": 8,
+      "anchor": [
+        4,
+        4
+      ],
+      "palette": 16,
+      "uv": [
+        112,
+        224
+      ],
+      "pixels_sha256": "057eb8e60c0adee47ba6757f93c8b8870a0ea9895c82fc87780e777db8986261"
+    },
+    {
+      "index": 187,
+      "width": 8,
+      "height": 8,
+      "anchor": [
+        4,
+        4
+      ],
+      "palette": 16,
+      "uv": [
+        120,
+        224
+      ],
+      "pixels_sha256": "3593d93e956f41c0dad27261b138a92410aed0c551a7f48384782e6173ca3fb9"
+    },
+    {
+      "index": 188,
+      "width": 8,
+      "height": 8,
+      "anchor": [
+        4,
+        4
+      ],
+      "palette": 16,
+      "uv": [
+        80,
+        232
+      ],
+      "pixels_sha256": "6f1472684296be68f6a3661d750be18de455d1daa9dce6766c83eef44a21bfaf"
+    },
+    {
+      "index": 189,
+      "width": 8,
+      "height": 8,
+      "anchor": [
+        4,
+        4
+      ],
+      "palette": 16,
+      "uv": [
+        88,
+        232
+      ],
+      "pixels_sha256": "21111d4bcc108837c99a6c28ffff7ccc65b8e4e9ae9e86422238d9d5243338e0"
+    },
+    {
+      "index": 190,
+      "width": 8,
+      "height": 8,
+      "anchor": [
+        4,
+        4
+      ],
+      "palette": 16,
+      "uv": [
+        96,
+        232
+      ],
+      "pixels_sha256": "6028cae092f60788c37536321818b80da7ab9415be8e1baf51359c68b014a093"
+    },
+    {
+      "index": 191,
+      "width": 8,
+      "height": 8,
+      "anchor": [
+        4,
+        4
+      ],
+      "palette": 16,
+      "uv": [
+        104,
+        232
+      ],
+      "pixels_sha256": "d36795b2d084d360676e99b300b85ed05e0b45a86f1c4501facb3f765abd1795"
+    },
+    {
+      "index": 192,
+      "width": 8,
+      "height": 8,
+      "anchor": [
+        4,
+        4
+      ],
+      "palette": 16,
+      "uv": [
+        112,
+        232
+      ],
+      "pixels_sha256": "652221aa79c9ef4c77861b1a14365d1552ac0044ec4335927eafcf3d9bc01696"
+    },
+    {
+      "index": 193,
+      "width": 16,
+      "height": 16,
+      "anchor": [
+        8,
+        8
+      ],
+      "palette": 13,
+      "uv": [
+        128,
+        224
+      ],
+      "pixels_sha256": "c6767a7834d35da8906019c310af00a831eceba982f10a809e8a345da0033835"
+    },
+    {
+      "index": 194,
+      "width": 8,
+      "height": 16,
+      "anchor": [
+        4,
+        8
+      ],
+      "palette": 13,
+      "uv": [
+        144,
+        224
+      ],
+      "pixels_sha256": "a609a1eafa14a2e5fcecb6c5f20734fb5106f4ec4ed8d73ecfebed9a37c5cc7f"
+    },
+    {
+      "index": 195,
+      "width": 8,
+      "height": 16,
+      "anchor": [
+        4,
+        8
+      ],
+      "palette": 14,
+      "uv": [
+        160,
+        224
+      ],
+      "pixels_sha256": "a609a1eafa14a2e5fcecb6c5f20734fb5106f4ec4ed8d73ecfebed9a37c5cc7f"
+    },
+    {
+      "index": 196,
+      "width": 8,
+      "height": 16,
+      "anchor": [
+        4,
+        8
+      ],
+      "palette": 15,
+      "uv": [
+        152,
+        224
+      ],
+      "pixels_sha256": "a609a1eafa14a2e5fcecb6c5f20734fb5106f4ec4ed8d73ecfebed9a37c5cc7f"
+    },
+    {
+      "index": 197,
+      "width": 8,
+      "height": 16,
+      "anchor": [
+        4,
+        8
+      ],
+      "palette": 14,
+      "uv": [
+        168,
+        224
+      ],
+      "pixels_sha256": "6402104c510ab294595883a792a524d0a96b6b3bdc99801e66ee20fd33f97a87"
+    }
+  ],
+  "native_roots": [
+    {
+      "name": "digits",
+      "start": 4922,
+      "end": 5104,
+      "sha256": "de096450d4467bb669992d15ae884f8b008d98e9751c42544691252d2bb19913"
+    },
+    {
+      "name": "gauge",
+      "start": 5553,
+      "end": 5715,
+      "sha256": "8724db8ce41f47cf97bdfb8339c569a99958178cbca5ca972e9e15c05f2d3604"
+    }
+  ],
+  "F_reference": "nabu1979/romhack-srwf-rebuild driver/skip/f_skip_display.c; romhack-srw-new tools/f_style_assets.py; romhack-srw3-rebuild STATIC_VERIFICATION.json",
+  "limits": [
+    "native renderer page5 bank registration is existing authenticated display binding",
+    "real game screen and asynchronous behavior not executed"
+  ],
+  "direct_F_comparison": {
+    "schema": "srw2-f-original-pixels-direct-v1",
+    "F_effect_sha256": "251e15bc09df6782a14e838ce631a404af2741b711cbacae58bd33a2e6390da9",
+    "SRW2_effect_sha256": "d67c30b389dbc973228695671b8bcd1cdbd17c12327a9866458bfa75236affeb",
+    "F_resource_sha256": "46a75372d5025cb721fb48f08049f96567b13c55145fa453fe1bb496fdb90630",
+    "SRW2_resource_sha256": "1cb636bad6dca3335cd9538719ab685c0b3a51823f33359b82f97e358a8c9551",
+    "sprites": [
+      {
+        "index": 181,
+        "geometry": [
+          8,
+          8,
+          4,
+          4
+        ],
+        "pixels_sha256": "b216284f8c6855a4718ae5df251bd145f65f24d7cdc84b7fa8da40ff2efde2db",
+        "all_pixel_bytes_equal": true,
+        "F_palette": 13,
+        "SRW2_palette": 16
+      },
+      {
+        "index": 182,
+        "geometry": [
+          8,
+          8,
+          4,
+          4
+        ],
+        "pixels_sha256": "2a6948807cca20030a1a79810dfb877c7c5ee1a649261da4b22b64d8033c1e1a",
+        "all_pixel_bytes_equal": true,
+        "F_palette": 13,
+        "SRW2_palette": 16
+      },
+      {
+        "index": 183,
+        "geometry": [
+          8,
+          8,
+          4,
+          4
+        ],
+        "pixels_sha256": "222cbe2be3b4bafc9a7d7b254319a86f84bd69447b1569edd43eec07b91cfbd7",
+        "all_pixel_bytes_equal": true,
+        "F_palette": 13,
+        "SRW2_palette": 16
+      },
+      {
+        "index": 184,
+        "geometry": [
+          8,
+          8,
+          4,
+          4
+        ],
+        "pixels_sha256": "627566e216b5dbbb8476ae5eb31be88d2208869374b0e8c3a7e27e0e981cd293",
+        "all_pixel_bytes_equal": true,
+        "F_palette": 13,
+        "SRW2_palette": 16
+      },
+      {
+        "index": 185,
+        "geometry": [
+          8,
+          8,
+          4,
+          4
+        ],
+        "pixels_sha256": "e34ed6a0b4842697e37c03ac14d89be234db81dba6ee91f3896f11ce51c670d9",
+        "all_pixel_bytes_equal": true,
+        "F_palette": 13,
+        "SRW2_palette": 16
+      },
+      {
+        "index": 186,
+        "geometry": [
+          8,
+          8,
+          4,
+          4
+        ],
+        "pixels_sha256": "057eb8e60c0adee47ba6757f93c8b8870a0ea9895c82fc87780e777db8986261",
+        "all_pixel_bytes_equal": true,
+        "F_palette": 13,
+        "SRW2_palette": 16
+      },
+      {
+        "index": 187,
+        "geometry": [
+          8,
+          8,
+          4,
+          4
+        ],
+        "pixels_sha256": "3593d93e956f41c0dad27261b138a92410aed0c551a7f48384782e6173ca3fb9",
+        "all_pixel_bytes_equal": true,
+        "F_palette": 13,
+        "SRW2_palette": 16
+      },
+      {
+        "index": 188,
+        "geometry": [
+          8,
+          8,
+          4,
+          4
+        ],
+        "pixels_sha256": "6f1472684296be68f6a3661d750be18de455d1daa9dce6766c83eef44a21bfaf",
+        "all_pixel_bytes_equal": true,
+        "F_palette": 13,
+        "SRW2_palette": 16
+      },
+      {
+        "index": 189,
+        "geometry": [
+          8,
+          8,
+          4,
+          4
+        ],
+        "pixels_sha256": "21111d4bcc108837c99a6c28ffff7ccc65b8e4e9ae9e86422238d9d5243338e0",
+        "all_pixel_bytes_equal": true,
+        "F_palette": 13,
+        "SRW2_palette": 16
+      },
+      {
+        "index": 190,
+        "geometry": [
+          8,
+          8,
+          4,
+          4
+        ],
+        "pixels_sha256": "6028cae092f60788c37536321818b80da7ab9415be8e1baf51359c68b014a093",
+        "all_pixel_bytes_equal": true,
+        "F_palette": 13,
+        "SRW2_palette": 16
+      },
+      {
+        "index": 191,
+        "geometry": [
+          8,
+          8,
+          4,
+          4
+        ],
+        "pixels_sha256": "d36795b2d084d360676e99b300b85ed05e0b45a86f1c4501facb3f765abd1795",
+        "all_pixel_bytes_equal": true,
+        "F_palette": 13,
+        "SRW2_palette": 16
+      },
+      {
+        "index": 192,
+        "geometry": [
+          8,
+          8,
+          4,
+          4
+        ],
+        "pixels_sha256": "652221aa79c9ef4c77861b1a14365d1552ac0044ec4335927eafcf3d9bc01696",
+        "all_pixel_bytes_equal": true,
+        "F_palette": 13,
+        "SRW2_palette": 16
+      },
+      {
+        "index": 193,
+        "geometry": [
+          16,
+          16,
+          8,
+          8
+        ],
+        "pixels_sha256": "c6767a7834d35da8906019c310af00a831eceba982f10a809e8a345da0033835",
+        "all_pixel_bytes_equal": true,
+        "F_palette": 13,
+        "SRW2_palette": 13
+      },
+      {
+        "index": 194,
+        "geometry": [
+          8,
+          16,
+          4,
+          8
+        ],
+        "pixels_sha256": "a609a1eafa14a2e5fcecb6c5f20734fb5106f4ec4ed8d73ecfebed9a37c5cc7f",
+        "all_pixel_bytes_equal": true,
+        "F_palette": 13,
+        "SRW2_palette": 13
+      },
+      {
+        "index": 195,
+        "geometry": [
+          8,
+          16,
+          4,
+          8
+        ],
+        "pixels_sha256": "a609a1eafa14a2e5fcecb6c5f20734fb5106f4ec4ed8d73ecfebed9a37c5cc7f",
+        "all_pixel_bytes_equal": true,
+        "F_palette": 14,
+        "SRW2_palette": 14
+      },
+      {
+        "index": 196,
+        "geometry": [
+          8,
+          16,
+          4,
+          8
+        ],
+        "pixels_sha256": "a609a1eafa14a2e5fcecb6c5f20734fb5106f4ec4ed8d73ecfebed9a37c5cc7f",
+        "all_pixel_bytes_equal": true,
+        "F_palette": 15,
+        "SRW2_palette": 15
+      },
+      {
+        "index": 197,
+        "geometry": [
+          8,
+          16,
+          4,
+          8
+        ],
+        "pixels_sha256": "6402104c510ab294595883a792a524d0a96b6b3bdc99801e66ee20fd33f97a87",
+        "all_pixel_bytes_equal": true,
+        "F_palette": 14,
+        "SRW2_palette": 14
+      }
+    ],
+    "metadata_direct_equal_after_15_byte_normalization": true,
+    "F_metadata_sha256": "97cf3ed6c712958f6ec3ed1126f54d04b218e93f7cbd5b5baa8b285b8893ab7b",
+    "all_17_pixel_payloads_and_geometry_equal": true,
+    "runtime_verified": false
+  },
+  "fixedpoint": {
+    "schema": "srw2-f-numeric-fixedpoint-v1",
+    "boot_sha256": "da592e34cdfb8e254f2cb5f89aef9063a194cbeab6395c29278ffa21dae84928",
+    "map_sha256": "1e1a818124aa43742f56e03d700c3f02dc9b7872ba163a09d87a70ac166da383",
+    "instruction_gates": 21,
+    "renderer": "8005C168: lhu rawX; sll16; sra19 (signed raw /8); same for Y",
+    "FA44_dispatch": {
+      "table": "8011C5BC",
+      "slot": "8011C6CC",
+      "handler": "80062C50"
+    },
+    "FA44": "two little-endian signed16 operands; native context mirror handling retained; X/Y added to task coordinates with original saturation",
+    "digit_advance": {
+      "script": "MAP_EFF 135D",
+      "raw": 64,
+      "screen_pixels": 8
+    },
+    "F_reference": {
+      "renderer": "8005B7B8",
+      "FA44": "800620FC",
+      "source": "SRW3 STATIC_VERIFICATION.json F original comparison; SRW2 instruction semantics independently authenticated"
+    },
+    "F_original_renderer_byte_comparison": false,
+    "native_scripts_F_hash_equal": true,
+    "metadata_and_pixels_direct_equal": true,
+    "runtime_verified": false
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema": "srw2-f-numeric-fixedpoint-v1",
+  "boot_sha256": "da592e34cdfb8e254f2cb5f89aef9063a194cbeab6395c29278ffa21dae84928",
+  "map_sha256": "1e1a818124aa43742f56e03d700c3f02dc9b7872ba163a09d87a70ac166da383",
+  "instruction_gates": 21,
+  "renderer": "8005C168: lhu rawX; sll16; sra19 (signed raw /8); same for Y",
+  "FA44_dispatch": {
+    "table": "8011C5BC",
+    "slot": "8011C6CC",
+    "handler": "80062C50"
+  },
+  "FA44": "two little-endian signed16 operands; native context mirror handling retained; X/Y added to task coordinates with original saturation",
+  "digit_advance": {
+    "script": "MAP_EFF 135D",
+    "raw": 64,
+    "screen_pixels": 8
+  },
+  "F_reference": {
+    "renderer": "8005B7B8",
+    "FA44": "800620FC",
+    "source": "SRW3 STATIC_VERIFICATION.json F original comparison; SRW2 instruction semantics independently authenticated"
+  },
+  "F_original_renderer_byte_comparison": false,
+  "native_scripts_F_hash_equal": true,
+  "metadata_and_pixels_direct_equal": true,
+  "runtime_verified": false
+}
